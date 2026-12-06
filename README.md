@@ -1,2 +1,7 @@
 # spbu-cloud-hpc
-SPbU course — Cloud &amp; High-Performance Computing
+
+Задания по курсу «Облачные и высокопроизводительные вычисления» (СПбГУ).
+
+## Задания
+
+1. [1-cloud-vm](./1-cloud-vm) — развёртывание веб-сервиса на облачной ВМ (Yandex Cloud, IaaS)

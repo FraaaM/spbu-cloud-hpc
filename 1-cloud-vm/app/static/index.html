@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Облачная ВМ — Мониторинг и вычисления | СПбГУ</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="hero card">
+      <div class="hero-top">
+        <div class="status-pill" id="status-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">Подключение к ВМ…</span>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost" id="btn-auto" title="Переключить автообновление каждые 5 секунд">
+            Авто: <strong id="auto-label">ВКЛ</strong>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-refresh">
+            Обновить
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-theme" title="Переключить светлую / тёмную тему">
+            Тема
+          </button>
+        </div>
+      </div>
+
+      <h1>Облачное решение на виртуальной машине</h1>
+      <p class="subtitle">
+        Курс «Облачные и высокопроизводительные вычисления» (СПбГУ) &middot; Тема 1: Базовая функциональность облака (IaaS)
+      </p>
+
+      <div class="arch-flow" aria-label="Архитектура развёртывания">
+        <span class="arch-node">Браузер</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node">HTTP :80</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node">Nginx Reverse Proxy</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node">Python API :8000</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node arch-node-accent" id="provider-node">Yandex Cloud VM</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="telemetry-title">
+      <div class="section-header">
+        <h2 id="telemetry-title">Живая телеметрия виртуальной машины</h2>
+        <span class="muted mono" id="last-updated">Обновление…</span>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="card metric-card">
+          <div class="metric-label">Процессор (vCPU)</div>
+          <div class="metric-value" id="metric-cpu">—</div>
+          <div class="metric-sub mono" id="metric-load">Load avg: —</div>
+        </article>
+
+        <article class="card metric-card">
+          <div class="metric-label">Оперативная память (RAM)</div>
+          <div class="metric-value" id="metric-ram">—</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="bar-ram" style="width: 0%"></div>
+          </div>
+          <div class="metric-sub mono" id="metric-ram-sub">—</div>
+        </article>
+
+        <article class="card metric-card">
+          <div class="metric-label">Дисковое хранилище</div>
+          <div class="metric-value" id="metric-disk">—</div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill-alt" id="bar-disk" style="width: 0%"></div>
+          </div>
+          <div class="metric-sub mono" id="metric-disk-sub">—</div>
+        </article>
+
+        <article class="card metric-card">
+          <div class="metric-label">Аптайм и запросы</div>
+          <div class="metric-value" id="metric-uptime">—</div>
+          <div class="metric-sub mono" id="metric-requests">Запросов к ВМ: —</div>
+        </article>
+      </div>
+
+      <div class="card passport">
+        <div class="passport-item">
+          <span class="passport-key">Провайдер</span>
+          <span class="passport-val mono" id="info-provider">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">Модель</span>
+          <span class="passport-val mono" id="info-model">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">Hostname</span>
+          <span class="passport-val mono" id="info-host">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">ОС</span>
+          <span class="passport-val mono" id="info-os">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">Ядро / Арх.</span>
+          <span class="passport-val mono" id="info-arch">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">Python</span>
+          <span class="passport-val mono" id="info-python">—</span>
+        </div>
+        <div class="passport-item">
+          <span class="passport-key">Время сервера (UTC)</span>
+          <span class="passport-val mono" id="info-time">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compute-title">
+      <div class="section-header">
+        <h2 id="compute-title">Тест облачных вычислений на ВМ</h2>
+        <span class="muted">Решето Эратосфена (поиск простых чисел на сервере)</span>
+      </div>
+
+      <div class="card compute-card">
+        <form id="compute-form" class="compute-controls">
+          <div class="input-group">
+            <label for="limit-input">Верхняя граница поиска (от 10 до 1 000 000)</label>
+            <div class="input-row">
+              <input
+                type="number"
+                id="limit-input"
+                name="limit"
+                min="10"
+                max="1000000"
+                step="1000"
+                value="100000"
+                required
+              >
+              <button type="submit" class="btn btn-primary" id="btn-compute">
+                Вычислить в облаке
+              </button>
+            </div>
+          </div>
+
+          <div class="presets" role="group" aria-label="Быстрый выбор границы">
+            <button type="button" class="chip" data-limit="10000">10 000</button>
+            <button type="button" class="chip chip-active" data-limit="100000">100 000</button>
+            <button type="button" class="chip" data-limit="500000">500 000</button>
+            <button type="button" class="chip" data-limit="1000000">1 000 000</button>
+          </div>
+        </form>
+
+        <div class="compute-result" id="compute-result">
+          <div class="result-grid">
+            <div class="result-stat">
+              <span class="result-label">Найдено простых чисел</span>
+              <span class="result-val mono" id="res-count">—</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Время на CPU ВМ</span>
+              <span class="result-val mono" id="res-server-ms">—</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Сетевой отклик (RTT)</span>
+              <span class="result-val mono" id="res-rtt-ms">—</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">5 наибольших простых</span>
+              <span class="result-val mono" id="res-primes">—</span>
+            </div>
+          </div>
+
+          <details class="json-details">
+            <summary>Показать сырой JSON-ответ от <span class="mono">/api/compute</span></summary>
+            <pre class="code-box mono" id="res-json">{}</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="models-title">
+      <div class="section-header">
+        <h2 id="models-title">Модель развёртывания и сравнение as-a-Service</h2>
+        <span class="muted">Текущее решение работает по модели IaaS &middot; остальные вкладки — справочное сравнение</span>
+      </div>
+
+      <div class="card models-card models-card-live" id="models-card">
+        <div class="model-tabs-bar">
+          <div class="model-tabs" role="tablist" aria-label="Модели облака">
+            <button type="button" class="model-tab model-tab-live model-tab-active" data-model="iaas" role="tab" aria-selected="true">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>IaaS</span>
+              <span class="tab-badge">Текущая реализация</span>
+            </button>
+            <span class="tabs-divider" aria-hidden="true"></span>
+            <span class="tabs-group-label">Сравнение:</span>
+            <button type="button" class="model-tab" data-model="onprem" role="tab" aria-selected="false">On-Premises</button>
+            <button type="button" class="model-tab" data-model="paas" role="tab" aria-selected="false">PaaS</button>
+            <button type="button" class="model-tab" data-model="saas" role="tab" aria-selected="false">SaaS</button>
+            <button type="button" class="model-tab" data-model="faas" role="tab" aria-selected="false">FaaS</button>
+          </div>
+        </div>
+
+        <div class="model-body">
+          <div class="model-description">
+            <div class="model-badge model-badge-live" id="model-badge">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="model-badge-text">Текущая реализация &middot; Работает на этой ВМ</span>
+            </div>
+
+            <h3 id="model-heading">IaaS — Infrastructure as a Service</h3>
+            <p id="model-desc"></p>
+
+            <div class="model-context-box" id="model-context-box">
+              <div class="context-label" id="model-context-label">Запущенный стек на этой ВМ</div>
+              <div class="context-value mono" id="model-context-value">Загрузка параметров ВМ…</div>
+            </div>
+
+            <div class="split-meter" aria-label="Распределение ответственности">
+              <div class="split-meter-labels">
+                <span class="legend-item"><i class="swatch swatch-user"></i> Клиент: <strong id="pct-user">60%</strong></span>
+                <span class="legend-item"><i class="swatch swatch-cloud"></i> Провайдер: <strong id="pct-cloud">40%</strong></span>
+              </div>
+              <div class="split-bar">
+                <div class="split-bar-user" id="bar-split-user" style="width: 60%"></div>
+                <div class="split-bar-cloud" id="bar-split-cloud" style="width: 40%"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-back-live" id="btn-back-iaas" hidden>
+              ← Вернуться к текущей реализации (IaaS)
+            </button>
+          </div>
+
+          <div class="stack-panel">
+            <div class="stack-panel-header">
+              <span class="stack-panel-title" id="stack-panel-title">Слои ответственности текущей ВМ</span>
+              <span class="mono muted" id="stack-panel-count">3 у клиента · 2 у провайдера</span>
+            </div>
+            <div class="stack-layers" id="stack-layers" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="api-links">
+        <span class="muted">REST API эндпоинты:</span>
+        <a href="/api/health" target="_blank" rel="noopener" class="mono">/api/health</a>
+        <a href="/api/info" target="_blank" rel="noopener" class="mono">/api/info</a>
+        <a href="/api/compute?limit=100000" target="_blank" rel="noopener" class="mono">/api/compute?limit=100000</a>
+      </div>
+      <div class="muted">Python 3 &middot; Nginx &middot; systemd</div>
+    </footer>
+  </div>
+
+  <script src="/app.js?v=2" defer></script>
+</body>
+</html>
