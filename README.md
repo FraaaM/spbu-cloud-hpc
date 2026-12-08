@@ -5,3 +5,4 @@
 ## Задания
 
 1. [1-cloud-vm](./1-cloud-vm) — развёртывание веб-сервиса на облачной ВМ (Yandex Cloud, IaaS)
+2. [03-docker-basics](./03-docker-basics) - основы контейнеризации: сеть из двух Docker-контейнеров (PostgreSQL и HTTP точка входа)
