@@ -5,6 +5,11 @@
 - `db` - контейнер базы данных PostgreSQL 16 с автоматической инициализацией схемы и постоянным хранением данных в именованном томе Docker (`postgres_data`);
 - `app` - контейнер точки входа (entry point) на базе Python 3.12 (FastAPI, Uvicorn, psycopg), предоставляющий HTTP REST API для чтения и изменения данных в PostgreSQL.
 
+**Образы в Docker Hub:**
+
+- База данных (`db`): https://hub.docker.com/r/maxcherevko/spbu-docker-db
+- Точка входа (`app`): https://hub.docker.com/r/maxcherevko/spbu-docker-app
+
 ## Архитектура
 
 ```text
@@ -50,10 +55,17 @@ cp env.example .env
 
 Все команды выполняются из директории `03-docker-basics`.
 
-Сборка образов и запуск обоих контейнеров в фоновом режиме:
+Сборка образов локально и запуск обоих контейнеров в фоновом режиме:
 
 ```bash
 docker compose up -d --build
+```
+
+Либо запуск готовых образов из Docker Hub без локальной сборки:
+
+```bash
+docker compose pull
+docker compose up -d
 ```
 
 Проверка состояния контейнеров (оба контейнера должны перейти в статус `healthy`):
@@ -178,16 +190,17 @@ docker compose down
 docker compose down -v
 ```
 
-## Публикация образов в Docker Hub
+## Образы в Docker Hub
 
-Для публикации собранных образов в Docker Hub:
+Опубликованные образы:
+
+- `maxcherevko/spbu-docker-db:latest` - https://hub.docker.com/r/maxcherevko/spbu-docker-db
+- `maxcherevko/spbu-docker-app:latest` - https://hub.docker.com/r/maxcherevko/spbu-docker-app
+
+Команды для повторной сборки и публикации обновленных образов:
 
 ```bash
-docker login
-
-docker tag spbu-docker-db:latest <dockerhub-username>/spbu-docker-db:latest
-docker tag spbu-docker-app:latest <dockerhub-username>/spbu-docker-app:latest
-
-docker push <dockerhub-username>/spbu-docker-db:latest
-docker push <dockerhub-username>/spbu-docker-app:latest
+docker login -u maxcherevko
+docker compose build
+docker compose push
 ```

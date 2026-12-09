@@ -3,7 +3,7 @@ services:
     build:
       context: ./db
       dockerfile: Dockerfile
-    image: spbu-docker-db:latest
+    image: maxcherevko/spbu-docker-db:latest
     container_name: spbu-postgres-db
     restart: unless-stopped
     environment:
@@ -25,7 +25,7 @@ services:
     build:
       context: ./app
       dockerfile: Dockerfile
-    image: spbu-docker-app:latest
+    image: maxcherevko/spbu-docker-app:latest
     container_name: spbu-entry-point
     restart: unless-stopped
     depends_on:
