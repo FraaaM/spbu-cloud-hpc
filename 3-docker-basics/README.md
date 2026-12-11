@@ -53,7 +53,7 @@ cp env.example .env
 
 ## Запуск системы
 
-Все команды выполняются из директории `03-docker-basics`.
+Все команды выполняются из директории `3-docker-basics`.
 
 Сборка образов локально и запуск обоих контейнеров в фоновом режиме:
 
@@ -83,8 +83,8 @@ docker compose logs -f
 Проверка сети Docker и созданного тома:
 
 ```bash
-docker network inspect 03-docker-basics_app-network --format '{{range .Containers}}{{.Name}} -> {{.IPv4Address}}{{println}}{{end}}'
-docker volume ls --filter name=03-docker-basics
+docker network inspect 3-docker-basics_app-network --format '{{range .Containers}}{{.Name}} -> {{.IPv4Address}}{{println}}{{end}}'
+docker volume ls --filter name=3-docker-basics
 ```
 
 ## Тестирование
