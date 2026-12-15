@@ -173,6 +173,7 @@ docker:publish:
         docker tag "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" "${IMAGE_NAME}:latest"
         docker push "${IMAGE_NAME}:latest"
       fi
-    - echo "Образ успешно опубликован: https://hub.docker.com/r/${IMAGE_NAME}"
+    - |
+      echo "Образ успешно опубликован -> https://hub.docker.com/r/${IMAGE_NAME}"
   after_script:
     - docker logout >/dev/null 2>&1 || true
