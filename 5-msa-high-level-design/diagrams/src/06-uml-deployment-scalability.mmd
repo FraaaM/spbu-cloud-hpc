@@ -1,0 +1,41 @@
+flowchart TB
+    GEODNS["Global GeoDNS + CDN + WAF<br/>(Routes riders/drivers to nearest Regional Cell)"]
+
+    subgraph REGION["Regional Cloud Cell (e.g., eu-central-1) — Multi-AZ Active-Active"]
+        subgraph EDGE["Edge Layer (AZ-1 / AZ-2 / AZ-3)"]
+            LB["L7 Load Balancer / Ingress"]
+            APIGW["API Gateway<br/>HPA: 6..30 pods"]
+            WSGW["WebSocket Gateway<br/>HPA: 20..120 pods (1M+ conns)"]
+        end
+
+        subgraph K8S["Kubernetes Compute Plane (ClusterIP Server-Side Discovery)"]
+            BFFS["BFF Pods<br/>Rider(4..20) · Driver(4..20) · Ops(2..6)"]
+            GEOTIER["Geo & Dispatch Tier<br/>Location(15..80) · Matching(6..30) · Pricing(6..25)"]
+            CORETIER["Transactional Tier<br/>Trip(6..24) · Payment(KEDA 4..16) · Identity(4..12)"]
+            READTIER["Async & CQRS Tier<br/>Notification(KEDA 4..20) · History(4..16)"]
+        end
+
+        subgraph DATA["Stateful Data & Event Plane (Multi-AZ RF=3)"]
+            REDIS[("Redis Geo Cluster<br/>H3 Sharded · 1.5GB RAM")]
+            PG[("PostgreSQL Shards<br/>Primary + Replicas + PgBouncer")]
+            SCYLLA[("ScyllaDB Ring<br/>RF=3 · 90d GPS TTL")]
+            OLAP[("ClickHouse + Elasticsearch<br/>Surge OLAP & CQRS Views")]
+            KAFKA[["Apache Kafka Cluster<br/>RF=3 · Partitions: trip_id / h3_cell"]]
+        end
+
+        OBS["Observability & Config Plane<br/>OTel · Prometheus/Grafana · Loki · Jaeger · Vault"]
+    end
+
+    S3[("S3 Cold Archive<br/>Parquet GPS History")]
+
+    GEODNS --> LB --> APIGW & WSGW
+    APIGW --> BFFS
+    WSGW --> GEOTIER
+    BFFS --> GEOTIER & CORETIER & READTIER
+
+    GEOTIER --> REDIS & SCYLLA & OLAP
+    CORETIER --> PG
+    READTIER --> OLAP
+    GEOTIER & CORETIER & READTIER <--> KAFKA
+    SCYLLA -.-> S3
+    K8S -.-> OBS

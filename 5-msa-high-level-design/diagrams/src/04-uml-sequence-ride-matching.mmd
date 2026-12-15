@@ -1,0 +1,55 @@
+sequenceDiagram
+    autonumber
+    actor Rider as Rider App
+    participant GW as API Gateway<br/>(JWT / Rate Limit)
+    participant RBFF as Rider BFF
+    participant Price as Pricing Service<br/>(Circuit Breaker)
+    participant Trip as Trip Service<br/>(PG + Outbox)
+    participant Kafka as Kafka Bus
+    participant Match as Matching Service<br/>(Redis Lock)
+    participant Loc as Location Service<br/>(Redis H3)
+    participant WSGW as WebSocket GW
+    actor Driver as Driver App
+
+    Note over Rider,Price: Phase 1: Synchronous Fare & ETA Estimation (< 200ms)
+    Rider->>GW: POST /v1/rider/estimates
+    GW->>RBFF: Forward (JWT valid, traceparent)
+    RBFF->>Price: gRPC GetFareAndEta(pickup, dropoff)
+    alt Maps API Healthy (Circuit Closed)
+        Price->>Price: Maps Route + Redis H3 Surge Multiplier
+    else Maps API Down (Circuit Open Fallback)
+        Price->>Price: Haversine Distance + Cached Surge
+    end
+    Price-->>RBFF: quote_id, fare, eta, surge
+    RBFF-->>Rider: 200 OK (Fare & ETA)
+
+    Note over Rider,Driver: Phase 2: Ride Creation & Asynchronous Matching
+    Rider->>GW: POST /v1/rider/trips (Idempotency-Key)
+    GW->>RBFF: Forward request
+    RBFF->>Trip: gRPC CreateTrip(quote_id)
+    Trip->>Trip: ACID TX: INSERT trip + INSERT outbox(TripRequested)
+    Trip-->>RBFF: 202 Accepted (trip_id, MATCHING)
+    RBFF-->>Rider: 202 Accepted (subscribe WSS)
+
+    Trip-->>Kafka: Outbox CDC -> TripRequested
+    Kafka-->>Match: Consume TripRequested
+    Match->>Loc: gRPC FindNearbyDrivers(h3_cell)
+    Loc-->>Match: Candidates [Driver_A, Driver_B, ...]
+
+    loop Candidate Offer Loop (15s TTL Lock)
+        Match->>Match: Redis SET lock:driver:{id} NX EX 15
+        Match-->>WSGW: Push RideOffer (ttl=15s)
+        WSGW-->>Driver: WSS RideOffer
+        alt Driver Accepts in <= 15s
+            Driver->>WSGW: AcceptOffer(trip_id)
+            WSGW->>Match: ConfirmAccept
+            Match-->>Kafka: Publish DriverMatched
+        else Decline or 15s Timeout
+            Match->>Match: Release Lock & Next Candidate
+        end
+    end
+
+    Note over Trip,Rider: Phase 3: Confirmation & Live Tracking
+    Kafka-->>Trip: Consume DriverMatched -> status=ACCEPTED
+    Kafka-->>WSGW: Push TripAccepted
+    WSGW-->>Rider: WSS Driver Assigned + Live GPS

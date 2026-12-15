@@ -1,0 +1,46 @@
+sequenceDiagram
+    autonumber
+    actor Driver as Driver App
+    participant DBFF as Driver BFF
+    participant Trip as Trip Service<br/>(PostgreSQL)
+    participant CDC as Debezium CDC<br/>(Outbox Relay)
+    participant Kafka as Apache Kafka
+    participant Pay as Payment Service<br/>(ACID Ledger)
+    participant PSP as Stripe / Adyen<br/>(External PSP)
+    participant Notif as Notification Svc<br/>(Push + DLQ)
+    participant Rev as Review & History<br/>(CQRS Read DB)
+    actor Rider as Rider App
+
+    Note over Driver,Kafka: Step 1: Atomic Trip Completion + Transactional Outbox
+    Driver->>DBFF: POST /trips/{id}/complete
+    DBFF->>Trip: gRPC CompleteTrip(trip_id)
+    Trip->>Trip: ACID TX: UPDATE trip=COMPLETED<br/>+ INSERT outbox(TripCompleted)
+    Trip-->>DBFF: 200 OK (payment_status=PENDING)
+    DBFF-->>Driver: 200 OK
+    CDC->>Trip: Read PostgreSQL WAL / Outbox
+    CDC-->>Kafka: Publish TripCompleted (key=trip_id)
+
+    Note over Kafka,Rider: Step 2: Parallel CQRS Projection & Payment Settlement Saga
+    par CQRS Read Projection
+        Kafka-->>Rev: Consume TripCompleted
+        Rev->>Rev: Upsert TripSummaryView (Elasticsearch)
+    and Payment Saga
+        Kafka-->>Pay: Consume TripCompleted
+        Pay->>Pay: Check Idempotency Key (trip_id)
+        Pay->>PSP: POST /charges (Idempotency-Key, CB)
+        alt Happy Path: Charge Succeeded
+            PSP-->>Pay: 200 OK (CAPTURED)
+            Pay->>Pay: ACID TX: Payment=PAID + Driver Ledger Credit
+            Pay-->>Kafka: Publish PaymentSucceeded
+            Kafka-->>Trip: Update payment_status=PAID
+            Kafka-->>Notif: Send Receipt
+            Notif-->>Rider: Push/Email Receipt + Rating Prompt
+        else Compensating Path: Card Declined
+            PSP-->>Pay: 402 Payment Failed
+            Pay->>Pay: ACID TX: Payment=FAILED + Rider Arrears + Driver Escrow
+            Pay-->>Kafka: Publish PaymentFailed
+            Kafka-->>Trip: Compensate: payment_status=PAYMENT_DUE
+            Kafka-->>Notif: Send Card Update Alert
+            Notif-->>Rider: Push Alert: Update Payment Method
+        end
+    end

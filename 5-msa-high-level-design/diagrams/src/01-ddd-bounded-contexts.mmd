@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph CORE["Core Domain (Competitive Advantage)"]
+        direction LR
+        GEO["Geospatial Tracking Context<br/>Aggregate: DriverLocation, RouteTrack<br/>Team: Geo/Maps"]
+        MATCH["Dispatch & Matching Context<br/>Aggregate: MatchRequest, DriverOffer<br/>Team: Dispatch"]
+        TRIP["Trip Management Context<br/>Aggregate: Trip, OutboxEvent<br/>Team: Core Trip"]
+        PRICE["Pricing & ETA Context<br/>Aggregate: FareQuote, SurgeZone<br/>Team: Marketplace"]
+    end
+
+    subgraph SUPPORT["Supporting Domain"]
+        direction LR
+        PAY["Payments & Ledger Context<br/>Aggregate: PaymentTransaction, LedgerEntry<br/>Team: FinTech"]
+        REV["Ratings & History Context (CQRS)<br/>Aggregate: Rating, TripSummaryView<br/>Team: Trust & Safety"]
+    end
+
+    subgraph GENERIC["Generic Domain"]
+        direction LR
+        IAM["Identity & Access Context<br/>Aggregate: User, DriverProfile, Vehicle<br/>Team: Identity"]
+        NOTIF["Notifications Context<br/>Aggregate: DeliveryAttempt, DeviceToken<br/>Team: Comms"]
+    end
+
+    subgraph EXT["External Systems (Anti-Corruption Layer)"]
+        direction LR
+        MAPS["Maps & Routing API<br/>(Google Maps / OSRM)"]
+        PSP["Payment Provider<br/>(Stripe / Adyen)"]
+        PUSH["FCM / APNs / Twilio"]
+    end
+
+    GEO -->|"U/D: H3 Nearby Drivers (gRPC)"| MATCH
+    GEO -->|"U/D: Supply Stream (Kafka)"| PRICE
+    TRIP -->|"U/D: Fare & ETA (gRPC)"| PRICE
+    TRIP -->|"U/D: TripRequested (Kafka)"| MATCH
+    MATCH -->|"U/D: DriverMatched (Kafka)"| TRIP
+    TRIP -->|"U/D: TripCompleted Saga (Kafka)"| PAY
+    PAY -->|"U/D: PaymentResult (Kafka)"| TRIP
+    TRIP -->|"U/D: Trip Events (CQRS)"| REV
+    TRIP -->|"U/D: Status Alerts (Kafka)"| NOTIF
+    PAY -->|"U/D: Receipt Events (Kafka)"| NOTIF
+    IAM -->|"OHS: JWT / Profile"| TRIP
+    IAM -->|"OHS: Eligibility"| MATCH
+
+    PRICE -.->|"ACL + Circuit Breaker"| MAPS
+    PAY -.->|"ACL + Idempotency"| PSP
+    NOTIF -.->|"ACL + DLQ"| PUSH

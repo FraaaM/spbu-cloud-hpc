@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 770" width="1600" height="770" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+  </marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arrow-open-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="1600" height="770" fill="#FFFFFF"/>
+<polygon points="14,18 22,10 1582,10 1574,18" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<polygon points="1574,18 1582,10 1582,72 1574,80" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" opacity="0.9"/>
+<rect x="14" y="18" width="1560" height="62" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.7"/>
+<text x="28" y="41" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;global edge&gt;&gt; GeoDNS + CDN + WAF (Cloudflare / Route53)</text>
+<text x="28" y="60" font-size="13" fill="#475569">Routes users to nearest Active-Active Regional Cell (eu-central, us-east, ap-southeast) -&gt; low latency &amp; blast-radius isolation</text>
+<polygon points="14,114 24,104 1584,104 1574,114" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+<polygon points="1574,114 1584,104 1584,748 1574,758" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5" opacity="0.9"/>
+<rect x="14" y="114" width="1560" height="644" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.7"/>
+<text x="28" y="137" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;cloud region&gt;&gt; Active-Active Regional Cell (e.g., eu-central-1) — Multi-AZ (AZ-1 / AZ-2 / AZ-3) · 99.99% SLA</text>
+<polygon points="34,160 41,153 1557,153 1550,160" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<polygon points="1550,160 1557,153 1557,251 1550,258" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" opacity="0.9"/>
+<rect x="34" y="160" width="1516" height="98" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
+<text x="48" y="183" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;k8s ingress &amp; edge&gt;&gt; Multi-AZ Gateway Tier</text>
+<rect x="52" y="192" width="340" height="54" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<text x="222.0" y="214" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">L7 Load Balancer / Ingress</text>
+<text x="222.0" y="233" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">TLS 1.3 · HTTP/2 · Multi-AZ</text>
+<rect x="414" y="192" width="356" height="54" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<text x="592.0" y="214" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">API Gateway Pods (Kong / Envoy)</text>
+<text x="592.0" y="233" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">HPA: 6..30 pods | JWT &amp; Rate Limit</text>
+<rect x="792" y="192" width="378" height="54" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<text x="981.0" y="214" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">WebSocket Gateway (Stateful Edge)</text>
+<text x="981.0" y="233" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">HPA: 20..120 pods | 1M+ WSS conns</text>
+<rect x="1192" y="192" width="340" height="54" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<text x="1362.0" y="214" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Service Mesh / mTLS (Envoy)</text>
+<text x="1362.0" y="233" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">Zero-trust internal auth &amp; CB</text>
+<polygon points="34,290 41,283 1557,283 1550,290" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<polygon points="1550,290 1557,283 1557,471 1550,478" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" opacity="0.9"/>
+<rect x="34" y="290" width="1516" height="188" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.7"/>
+<text x="48" y="313" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;kubernetes cluster&gt;&gt; Compute Plane — Single Service per Container · ClusterIP DNS Discovery</text>
+<rect x="52" y="326" width="328" height="138" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="52" y="326" width="328" height="32" rx="8" fill="#E0F2FE"/>
+<rect x="52" y="346" width="328" height="12" fill="#E0F2FE"/>
+<text x="216.0" y="348" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">BFF Deployments</text>
+<text x="66" y="381" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Rider BFF (HPA: 4..20)</text>
+<text x="66" y="402" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Driver BFF (HPA: 4..20)</text>
+<text x="66" y="423" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Web Ops BFF (HPA: 2..6)</text>
+<text x="66" y="444" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Trigger: HTTP RPS &amp; CPU</text>
+<rect x="400" y="326" width="378" height="138" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="400" y="326" width="378" height="32" rx="8" fill="#DBEAFE"/>
+<rect x="400" y="346" width="378" height="12" fill="#DBEAFE"/>
+<text x="589.0" y="348" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Geo &amp; Dispatch Tier (AP / H3)</text>
+<text x="414" y="381" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Location Svc (HPA: 15..80 | 250k RPS)</text>
+<text x="414" y="402" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Matching Svc (HPA: 6..30 | Rush-hr)</text>
+<text x="414" y="423" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Pricing &amp; Surge (HPA: 6..25)</text>
+<text x="414" y="444" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Logically sharded by H3 cells</text>
+<rect x="798" y="326" width="368" height="138" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="798" y="326" width="368" height="32" rx="8" fill="#D1FAE5"/>
+<rect x="798" y="346" width="368" height="12" fill="#D1FAE5"/>
+<text x="982.0" y="348" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Transactional Tier (CP / ACID)</text>
+<text x="812" y="381" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Trip Service (HPA: 6..24)</text>
+<text x="812" y="402" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Payment Svc (KEDA Lag: 4..16)</text>
+<text x="812" y="423" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• User &amp; Identity (HPA: 4..12)</text>
+<text x="812" y="444" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Strict ACID + Outbox CDC</text>
+<rect x="1186" y="326" width="346" height="138" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1186" y="326" width="346" height="32" rx="8" fill="#FEF3C7"/>
+<rect x="1186" y="346" width="346" height="12" fill="#FEF3C7"/>
+<text x="1359.0" y="348" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Async &amp; CQRS Read Tier</text>
+<text x="1200" y="381" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Notification (KEDA Lag: 4..20)</text>
+<text x="1200" y="402" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">• Review &amp; History (HPA: 4..16)</text>
+<text x="1200" y="423" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Scales on Kafka consumer lag</text>
+<text x="1200" y="444" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Graceful degradation via DLQ</text>
+<polygon points="34,512 41,505 1179,505 1172,512" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+<polygon points="1172,512 1179,505 1179,737 1172,744" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" opacity="0.9"/>
+<rect x="34" y="512" width="1138" height="232" fill="#F1F5F9" stroke="#475569" stroke-width="1.7"/>
+<text x="48" y="535" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;multi-az stateful tier&gt;&gt; Distributed Databases &amp; Kafka (RF=3 across 3 AZs)</text>
+<rect x="52" y="550" width="206" height="180" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="52" y="550" width="206" height="32" rx="8" fill="#DBEAFE"/>
+<rect x="52" y="570" width="206" height="12" fill="#DBEAFE"/>
+<text x="155.0" y="572" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Redis Geo</text>
+<text x="64" y="608" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">H3 Sharded · 3x</text>
+<text x="64" y="632" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">~1.5 GB hot RAM</text>
+<text x="64" y="656" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">&lt;1 ms GEOSEARCH</text>
+<text x="64" y="680" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">SET NX EX locks</text>
+<rect x="274" y="550" width="214" height="180" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="274" y="550" width="214" height="32" rx="8" fill="#D1FAE5"/>
+<rect x="274" y="570" width="214" height="12" fill="#D1FAE5"/>
+<text x="381.0" y="572" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+<text x="286" y="608" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Shard: city/trip_id</text>
+<text x="286" y="632" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Primary + Replicas</text>
+<text x="286" y="656" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">PgBouncer pooling</text>
+<text x="286" y="680" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Trips 9.3TB + Ledger</text>
+<rect x="504" y="550" width="206" height="180" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="504" y="550" width="206" height="32" rx="8" fill="#DBEAFE"/>
+<rect x="504" y="570" width="206" height="12" fill="#DBEAFE"/>
+<text x="607.0" y="572" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">ScyllaDB Ring</text>
+<text x="516" y="608" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">LSM Write-Heavy</text>
+<text x="516" y="632" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">RF=3 (3 AZs)</text>
+<text x="516" y="656" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">90-day GPS TTL</text>
+<text x="516" y="680" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">~6.5 TB -&gt; S3</text>
+<rect x="726" y="550" width="206" height="180" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="726" y="550" width="206" height="32" rx="8" fill="#FEF3C7"/>
+<rect x="726" y="570" width="206" height="12" fill="#FEF3C7"/>
+<text x="829.0" y="572" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">ClickHouse+ES</text>
+<text x="738" y="608" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">ClickHouse: Surge</text>
+<text x="738" y="632" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">OLAP aggregation</text>
+<text x="738" y="656" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Elastic: CQRS</text>
+<text x="738" y="680" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Trip History Search</text>
+<rect x="948" y="550" width="206" height="180" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="948" y="550" width="206" height="32" rx="8" fill="#F5F3FF"/>
+<rect x="948" y="570" width="206" height="12" fill="#F5F3FF"/>
+<text x="1051.0" y="572" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Apache Kafka</text>
+<text x="960" y="608" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Multi-AZ Brokers</text>
+<text x="960" y="632" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">RF=3, min.ISR=2</text>
+<text x="960" y="656" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Key: trip_id / H3</text>
+<text x="960" y="680" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">~1.1 TB retention</text>
+<polygon points="1196,512 1203,505 1557,505 1550,512" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<polygon points="1550,512 1557,505 1557,737 1550,744" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" opacity="0.9"/>
+<rect x="1196" y="512" width="354" height="232" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/>
+<text x="1210" y="535" font-size="15.5" font-weight="700" fill="#0F172A">&lt;&lt;platform plane&gt;&gt; Observability &amp; S3</text>
+<rect x="1214" y="550" width="318" height="102" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="1228" y="574" font-size="14" font-weight="700" fill="#5B21B6" text-anchor="start">OpenTelemetry + Monitoring</text>
+<text x="1228" y="597" font-size="12.8" font-weight="500" fill="#334155" text-anchor="start">• Prometheus + Grafana (RED + HPA)</text>
+<text x="1228" y="620" font-size="12.8" font-weight="500" fill="#334155" text-anchor="start">• Loki JSON Logs + Jaeger Traces</text>
+<rect x="1214" y="664" width="318" height="66" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+<text x="1228" y="688" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">Object Storage (S3 Archive)</text>
+<text x="1228" y="710" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">• Parquet GPS &gt;90d (~5.5 TB/yr) &amp; Backups</text>
+<path d="M 794 80 L 794 114" fill="none" stroke="#EA580C" stroke-width="2.6" marker-end="url(#arrow-amber)"/>
+<path d="M 216 258 L 216 290" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrow-amber)"/>
+<path d="M 588 258 L 588 290" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<path d="M 982 258 L 982 290" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<path d="M 216 478 L 216 512" fill="none" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-dark)"/>
+<path d="M 588 478 L 588 512" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<path d="M 1050 478 L 1050 512" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 1372 478 L 1372 512" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
+</svg>

@@ -1,0 +1,67 @@
+flowchart TB
+    subgraph CLIENTS["Client Applications"]
+        RIDER["Rider Mobile App"]
+        DRIVER["Driver Mobile App"]
+        WEB["Web Ops / Support Portal"]
+    end
+
+    subgraph EDGE["Edge & Security Layer"]
+        CDN["CDN + WAF + L7 Load Balancer"]
+        APIGW["API Gateway (Kong / Envoy)<br/>TLS · JWT Auth · Rate Limit"]
+        WSGW["WebSocket Gateway<br/>1M+ Persistent Conns"]
+    end
+
+    subgraph K8S["Kubernetes Cluster (Orchestration · HPA · ClusterIP DNS)"]
+        subgraph BFFS["BFF Layer"]
+            RBFF["Rider BFF"]
+            DBFF["Driver BFF"]
+            WBFF["Web Ops BFF"]
+        end
+
+        subgraph SERVICES["Microservices (Database per Service)"]
+            USR["User & Identity<br/>[PostgreSQL]"]
+            LOC["Location Service<br/>[Redis Geo + ScyllaDB]"]
+            PRC["Pricing & Surge<br/>[Redis + ClickHouse]"]
+            MCH["Matching Service<br/>[Redis Locks]"]
+            TRP["Trip Service<br/>[PostgreSQL + Outbox]"]
+            PAY["Payment Service<br/>[PostgreSQL Ledger]"]
+            NTF["Notification Service<br/>[PostgreSQL + DLQ]"]
+            REV["Review & History CQRS<br/>[Elasticsearch / MongoDB]"]
+        end
+
+        KAFKA[["Apache Kafka Event Bus<br/>driver.location · trip.events · payment.events · notifications"]]
+        OBS["Observability: OpenTelemetry -> Prometheus/Grafana · Loki · Jaeger"]
+    end
+
+    subgraph EXT["External Systems"]
+        MAPS["Maps / Routing API"]
+        PSP["Stripe / Adyen PSP"]
+        PUSH["FCM / APNs / Twilio"]
+        S3["S3 Cold GPS Archive"]
+    end
+
+    RIDER & DRIVER & WEB --> CDN --> APIGW
+    RIDER <-->|"WSS Live Track"| WSGW
+    DRIVER <-->|"WSS GPS 4s / Offers"| WSGW
+
+    APIGW --> RBFF & DBFF & WBFF
+    RBFF --> USR & PRC & TRP & REV
+    DBFF --> USR & MCH & TRP & PAY
+    WBFF --> USR & TRP & PAY & REV
+
+    WSGW -->|"gRPC Stream"| LOC
+    WSGW <--> KAFKA
+
+    TRP -->|"gRPC"| PRC
+    MCH -->|"gRPC"| LOC
+
+    LOC --> KAFKA
+    TRP <-->|"CDC Outbox"| KAFKA
+    MCH <--> KAFKA
+    PAY <--> KAFKA
+    KAFKA --> PRC & NTF & REV
+
+    PRC -.->|"Circuit Breaker"| MAPS
+    PAY -.->|"Idempotent + CB"| PSP
+    NTF -.->|"Retry + DLQ"| PUSH
+    LOC -.->|"Parquet Archive"| S3

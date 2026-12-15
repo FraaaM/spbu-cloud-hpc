@@ -1,0 +1,76 @@
+@startuml 06-uml-deployment-scalability
+!theme plain
+title UML Deployment Diagram — Multi-AZ Regional Kubernetes Cluster & Scalability Topology
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+
+cloud "Global Traffic Management" as GLOBAL {
+  node "GeoDNS + CDN + WAF\n(Cloudflare / Route53)" as GEODNS
+}
+
+node "Regional Cloud Cell (e.g., eu-central-1) — Active-Active Multi-AZ" as REGION #F8FAFC {
+
+  node "Edge & Ingress Layer (AZ-1 / AZ-2 / AZ-3)" as EDGE #FFF7ED {
+    node "L7 Load Balancer\n(Ingress Controller)" as LB
+    artifact "API Gateway Pods\n(HPA: 6..30 pods)" as APIGW
+    artifact "WebSocket Gateway Pods\n(HPA: 20..120 pods, 1M+ conns)" as WSGW
+  }
+
+  node "Kubernetes Application Plane (Single Service per Container, ClusterIP DNS)" as K8S #EFF6FF {
+    node "BFF Deployments" as BFF_NODE #E0F2FE {
+      artifact "Rider BFF (4..20)"
+      artifact "Driver BFF (4..20)"
+      artifact "Web Ops BFF (2..6)"
+    }
+    node "High-Throughput Geo Tier" as GEO_NODE #DBEAFE {
+      artifact "Location Service\n(HPA: 15..80 pods | 250k RPS)"
+      artifact "Matching Service\n(HPA: 6..30 pods)"
+      artifact "Pricing & Surge\n(HPA: 6..25 pods)"
+    }
+    node "Transactional Core Tier" as CORE_NODE #DCFCE7 {
+      artifact "Trip Service\n(HPA: 6..24 pods)"
+      artifact "Payment Service\n(KEDA lag: 4..16 pods)"
+      artifact "User & Identity\n(HPA: 4..12 pods)"
+    }
+    node "Async & Read Tier" as READ_NODE #FEF9C3 {
+      artifact "Notification Service\n(KEDA lag: 4..20 pods)"
+      artifact "Review & History\n(HPA: 4..16 pods)"
+    }
+  }
+
+  node "Distributed Data & Streaming Plane (Multi-AZ Stateful)" as DATA #F1F5F9 {
+    database "Redis Geo Cluster\n(Sharded by H3, 3x Repl, ~1.5GB hot)" as REDIS
+    database "PostgreSQL Clusters\n(Sharded by city_id/trip_id,\nPrimary + Sync/Async Replicas + PgBouncer)" as PG
+    database "ScyllaDB Ring\n(RF=3 across 3 AZs,\n90-day GPS TTL)" as SCYLLA
+    database "ClickHouse & Elasticsearch\n(Surge OLAP & Trip Search)" as OLAP
+    queue "Apache Kafka Cluster\n(Multi-AZ Brokers, RF=3,\nPartitioned by trip_id / h3_cell)" as KAFKA
+  }
+
+  node "Observability & Platform Plane" as OBS #F5F3FF {
+    artifact "OpenTelemetry Collector"
+    artifact "Prometheus + Grafana + Alertmanager"
+    artifact "Loki / ELK + Jaeger / Tempo"
+    artifact "Vault / K8s Secrets & ConfigMaps"
+  }
+}
+
+storage "Object Storage (S3)\nParquet Cold GPS Archive & Backups" as S3
+
+GEODNS --> LB : Route to nearest regional cell
+LB --> APIGW
+LB --> WSGW
+APIGW --> BFF_NODE
+WSGW --> GEO_NODE
+BFF_NODE --> GEO_NODE
+BFF_NODE --> CORE_NODE
+BFF_NODE --> READ_NODE
+
+GEO_NODE --> REDIS
+GEO_NODE --> SCYLLA
+CORE_NODE --> PG
+READ_NODE --> OLAP
+K8S <--> KAFKA : Async Event Streaming
+SCYLLA -.-> S3 : Lifecycle Archive
+K8S -.-> OBS : /health, Metrics, Traces, Logs
+
+@enduml

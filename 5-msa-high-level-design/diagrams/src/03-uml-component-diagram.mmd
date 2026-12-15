@@ -1,0 +1,48 @@
+flowchart LR
+    subgraph EDGE["Edge & BFF"]
+        GW["<<component>><br/>API Gateway<br/>(Auth, Rate Limit)"]
+        WS["<<component>><br/>WebSocket Gateway"]
+        RBFF["<<component>><br/>Rider BFF"]
+        DBFF["<<component>><br/>Driver BFF"]
+    end
+
+    subgraph SYNC["Synchronous Core (gRPC / REST)"]
+        IAM["<<component>><br/>User & Identity"]
+        LOC["<<component>><br/>Location Service<br/>(Ingest + H3 Search)"]
+        PRICE["<<component>><br/>Pricing & Surge<br/>(+ Maps Circuit Breaker)"]
+        MATCH["<<component>><br/>Matching Service<br/>(+ Redis Lock Mgr)"]
+        TRIP["<<component>><br/>Trip Service<br/>(State Machine + Outbox)"]
+    end
+
+    subgraph BUS["Async Event Bus (Apache Kafka)"]
+        T_LOC(["topic: driver.location"])
+        T_TRIP(["topic: trip.events"])
+        T_MATCH(["topic: match.events"])
+        T_PAY(["topic: payment.events"])
+    end
+
+    subgraph ASYNC["Async Consumers & Read Models"]
+        PAY["<<component>><br/>Payment Service<br/>(Saga + Ledger + PSP CB)"]
+        NOTIF["<<component>><br/>Notification Service<br/>(Push/SMS + DLQ)"]
+        REV["<<component>><br/>Review & History<br/>(CQRS Projection)"]
+    end
+
+    GW -->|REST| RBFF & DBFF
+    GW -.->|JWKS| IAM
+    RBFF -->|gRPC| TRIP & PRICE
+    RBFF -->|REST| REV
+    DBFF -->|gRPC| MATCH & TRIP
+    WS -->|gRPC Stream| LOC
+
+    TRIP -->|gRPC: FareQuote| PRICE
+    MATCH -->|gRPC: NearbyDrivers| LOC
+
+    LOC -->|pub| T_LOC
+    TRIP -->|Outbox CDC pub| T_TRIP
+    MATCH -->|pub| T_MATCH
+    PAY -->|pub| T_PAY
+
+    T_LOC -->|sub| PRICE & WS
+    T_TRIP -->|sub| MATCH & PAY & NOTIF & REV
+    T_MATCH -->|sub| TRIP & WS
+    T_PAY -->|sub| TRIP & NOTIF

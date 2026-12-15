@@ -1,0 +1,87 @@
+@startuml 01-ddd-bounded-contexts
+!theme plain
+title RideFlow (Uber-like Platform) — DDD Bounded Contexts & Context Map
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam ArrowColor #475569
+
+package "Core Domain" #EFF6FF {
+  package "Geospatial Tracking Context\n<<Core Subdomain>>" as GEO #DBEAFE {
+    [DriverLocation\n<<Aggregate>>]
+    [H3GeoCell\n<<Value Object>>]
+    [RouteTrack\n<<Entity>>]
+  }
+
+  package "Dispatch & Matching Context\n<<Core Subdomain>>" as MATCH #DBEAFE {
+    [MatchRequest\n<<Aggregate>>]
+    [DriverOffer\n<<Entity>>]
+    [DriverHoldLock\n<<Domain Service>>]
+  }
+
+  package "Trip Management Context\n<<Core Subdomain>>" as TRIP #DBEAFE {
+    [Trip\n<<Aggregate Root>>]
+    [TripStateTransition\n<<Entity>>]
+    [OutboxEvent\n<<Entity>>]
+  }
+
+  package "Pricing & ETA Context\n<<Core Subdomain>>" as PRICE #DBEAFE {
+    [FareQuote\n<<Aggregate>>]
+    [SurgeZone\n<<Aggregate>>]
+    [PricingRule\n<<Value Object>>]
+  }
+}
+
+package "Supporting Domain" #F0FDF4 {
+  package "Payments & Ledger Context\n<<Supporting Subdomain>>" as PAY #DCFCE7 {
+    [PaymentTransaction\n<<Aggregate Root>>]
+    [LedgerEntry\n<<Entity>>]
+    [IdempotencyKey\n<<Value Object>>]
+  }
+
+  package "Ratings & History Context\n<<Supporting Subdomain / CQRS Read>>" as REV #DCFCE7 {
+    [TripSummaryView\n<<Read Model>>]
+    [Rating\n<<Aggregate>>]
+    [DriverScore\n<<Value Object>>]
+  }
+}
+
+package "Generic Domain" #FEFCE8 {
+  package "Identity & Access Context\n<<Generic Subdomain>>" as IAM #FEF9C3 {
+    [User / AuthSession\n<<Aggregate>>]
+    [DriverProfile & Vehicle\n<<Aggregate>>]
+    [RiderProfile\n<<Aggregate>>]
+  }
+
+  package "Notifications Context\n<<Generic Subdomain>>" as NOTIF #FEF9C3 {
+    [NotificationTemplate\n<<Entity>>]
+    [DeliveryAttempt\n<<Aggregate>>]
+    [DeviceToken\n<<Entity>>]
+  }
+}
+
+package "External Systems (via Anti-Corruption Layer)" #F8FAFC {
+  [Maps & Routing API\n(Google Maps / OSRM)] as EXT_MAPS
+  [Payment Service Provider\n(Stripe / Adyen)] as EXT_PSP
+  [Push / SMS / Email\n(FCM, APNs, Twilio)] as EXT_PUSH
+}
+
+' Context Map Relationships (U = Upstream, D = Downstream, OHS = Open Host Service, ACL = Anti-Corruption Layer)
+GEO --> MATCH : [U/D] Published Language\n(Nearby Drivers / H3 Cells)
+GEO --> PRICE : [U/D] Event Stream\n(Supply Density by H3)
+TRIP --> PRICE : [U/D] OHS / gRPC\n(Fare & ETA Quote)
+TRIP --> MATCH : [U/D] Async Event\n(TripRequested)
+MATCH --> TRIP : [U/D] Async Event\n(DriverMatched / MatchFailed)
+TRIP --> PAY : [U/D] Published Language\n(TripCompleted Saga)
+PAY --> TRIP : [U/D] Async Event\n(PaymentSucceeded / Failed)
+TRIP --> REV : [U/D] Async Event\n(CQRS Projection)
+TRIP --> NOTIF : [U/D] Async Events\n(Lifecycle Alerts)
+PAY --> NOTIF : [U/D] Async Event\n(Receipt / Card Error)
+IAM --> TRIP : [U/D] OHS / JWT Claims\n(Identity & Roles)
+IAM --> MATCH : [U/D] OHS\n(Driver Eligibility)
+
+PRICE --> EXT_MAPS : <<ACL>> Circuit Breaker
+PAY --> EXT_PSP : <<ACL>> Idempotent Adapter
+NOTIF --> EXT_PUSH : <<ACL>> Channel Adapter
+
+@enduml

@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 770" width="1600" height="770" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+  </marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arrow-open-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="1600" height="770" fill="#FFFFFF"/>
+<rect x="10" y="10" width="304" height="704" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+<text x="26" y="36" font-size="15" font-weight="700" fill="#9A3412">&lt;&lt;subsystem&gt;&gt; Edge &amp; BFFs</text>
+<rect x="42" y="52" width="256" height="142" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2" filter="url(#shadow)"/>
+<rect x="275" y="62" width="16" height="19" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.4"/>
+<rect x="270" y="65.5" width="8" height="4.5" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.4"/>
+<rect x="270" y="73" width="8" height="4.5" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.4"/>
+<text x="56" y="78" font-size="16" font-weight="700" fill="#0F172A">API Gateway</text>
+<text x="56" y="101.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• TLS &amp; JWT (JWKS)</text>
+<text x="56" y="120.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Token-Bucket Rate Limit</text>
+<rect x="56" y="164" width="154.79999999999998" height="22" rx="5" fill="#EFF6FF" stroke="#EA580C" stroke-width="1.2"/>
+<text x="133.39999999999998" y="179" font-size="11.8" font-weight="700" fill="#EA580C" text-anchor="middle">Gateway Offloading</text>
+<rect x="42" y="218" width="256" height="134" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" filter="url(#shadow)"/>
+<rect x="275" y="228" width="16" height="19" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="231.5" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="239" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<text x="56" y="244" font-size="16" font-weight="700" fill="#0F172A">Rider BFF</text>
+<text x="56" y="267.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Quote + ETA Aggregation</text>
+<text x="56" y="286.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Mobile REST Facade</text>
+<rect x="56" y="322" width="101.6" height="22" rx="5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="106.8" y="337" font-size="11.8" font-weight="700" fill="#0284C7" text-anchor="middle">BFF Pattern</text>
+<rect x="42" y="376" width="256" height="134" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" filter="url(#shadow)"/>
+<rect x="275" y="386" width="16" height="19" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="389.5" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="397" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<text x="56" y="402" font-size="16" font-weight="700" fill="#0F172A">Driver BFF</text>
+<text x="56" y="425.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Offer Accept / Decline</text>
+<text x="56" y="444.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Earnings Summary</text>
+<rect x="56" y="480" width="101.6" height="22" rx="5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="106.8" y="495" font-size="11.8" font-weight="700" fill="#0284C7" text-anchor="middle">BFF Pattern</text>
+<rect x="42" y="534" width="256" height="158" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" filter="url(#shadow)"/>
+<rect x="275" y="544" width="16" height="19" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="547.5" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<rect x="270" y="555" width="8" height="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+<text x="56" y="560" font-size="16" font-weight="700" fill="#0F172A">WebSocket Gateway</text>
+<text x="56" y="583.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• 1M+ Persistent WSS</text>
+<text x="56" y="602.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Driver GPS &amp; Live Push</text>
+<rect x="56" y="662" width="116.8" height="22" rx="5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="114.4" y="677" font-size="11.8" font-weight="700" fill="#0284C7" text-anchor="middle">Stateful Edge</text>
+<rect x="362" y="10" width="534" height="704" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="378" y="36" font-size="15" font-weight="700" fill="#1D4ED8">&lt;&lt;subsystem&gt;&gt; Core &amp; Sync Services (gRPC / REST)</text>
+<rect x="380" y="52" width="238" height="134" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+<rect x="595" y="62" width="16" height="19" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="590" y="65.5" width="8" height="4.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="590" y="73" width="8" height="4.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<text x="394" y="78" font-size="16" font-weight="700" fill="#0F172A">User &amp; Identity</text>
+<text x="394" y="101.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• OAuth2 / RBAC</text>
+<text x="394" y="120.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Driver KYC Status</text>
+<rect x="394" y="156" width="116.8" height="22" rx="5" fill="#EFF6FF" stroke="#D97706" stroke-width="1.2"/>
+<text x="452.4" y="171" font-size="11.8" font-weight="700" fill="#D97706" text-anchor="middle">AuthVerifyAPI</text>
+<rect x="642" y="52" width="236" height="134" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="855" y="62" width="16" height="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="65.5" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="73" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="656" y="78" font-size="16" font-weight="700" fill="#0F172A">Pricing &amp; Surge</text>
+<text x="656" y="101.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Fare Calculator</text>
+<text x="656" y="120.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Maps Circuit Breaker</text>
+<rect x="656" y="156" width="109.19999999999999" height="22" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="710.6" y="171" font-size="11.8" font-weight="700" fill="#2563EB" text-anchor="middle">FareQuoteAPI</text>
+<rect x="380" y="224" width="498" height="134" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="855" y="234" width="16" height="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="237.5" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="245" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="394" y="250" font-size="16" font-weight="700" fill="#0F172A">Trip Service</text>
+<text x="394" y="273.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Strict Trip State Machine (ACID PostgreSQL)</text>
+<text x="394" y="292.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Outbox Relay (Debezium CDC -&gt; Kafka)</text>
+<rect x="394" y="328" width="170.0" height="22" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="479.0" y="343" font-size="11.8" font-weight="700" fill="#2563EB" text-anchor="middle">Transactional Outbox</text>
+<rect x="380" y="392" width="238" height="148" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="595" y="402" width="16" height="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="590" y="405.5" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="590" y="413" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="394" y="418" font-size="16" font-weight="700" fill="#0F172A">Matching Service</text>
+<text x="394" y="441.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• H3 Candidate Ranker</text>
+<text x="394" y="460.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Redis Lock (NX EX 15)</text>
+<rect x="394" y="510" width="139.6" height="22" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="463.8" y="525" font-size="11.8" font-weight="700" fill="#2563EB" text-anchor="middle">Distributed Lock</text>
+<rect x="642" y="392" width="236" height="148" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="855" y="402" width="16" height="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="405.5" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="850" y="413" width="8" height="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="656" y="418" font-size="16" font-weight="700" fill="#0F172A">Location Service</text>
+<text x="656" y="441.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• GPS Ingest (250k RPS)</text>
+<text x="656" y="460.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Redis Geo + ScyllaDB</text>
+<rect x="656" y="510" width="109.19999999999999" height="22" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="710.6" y="525" font-size="11.8" font-weight="700" fill="#2563EB" text-anchor="middle">GeoSearchAPI</text>
+<rect x="380" y="566" width="498" height="128" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
+<rect x="855" y="576" width="16" height="19" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="850" y="579.5" width="8" height="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="850" y="587" width="8" height="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<text x="394" y="592" font-size="16" font-weight="700" fill="#0F172A">Health &amp; Telemetry Chassis</text>
+<text x="394" y="615.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• /health/live &amp; /health/ready Probes</text>
+<text x="394" y="634.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• OpenTelemetry Traces + Prometheus + JSON Logs</text>
+<rect x="394" y="664" width="170.0" height="22" rx="5" fill="#EFF6FF" stroke="#475569" stroke-width="1.2"/>
+<text x="479.0" y="679" font-size="11.8" font-weight="700" fill="#475569" text-anchor="middle">Microservice Chassis</text>
+<rect x="936" y="10" width="250" height="704" rx="10" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.8"/>
+<text x="1061" y="36" font-size="15" font-weight="700" fill="#5B21B6" text-anchor="middle">&lt;&lt;broker&gt;&gt; Kafka Bus</text>
+<rect x="954" y="58" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1061.0" y="84.0" font-size="14.5" font-weight="700" fill="#5B21B6" text-anchor="middle">trip.events</text>
+<text x="1061.0" y="103.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Key: trip_id</text>
+<text x="1061.0" y="123.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">TripRequested</text>
+<text x="1061.0" y="142.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">TripCompleted</text>
+<rect x="954" y="186" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1061.0" y="212.0" font-size="14.5" font-weight="700" fill="#5B21B6" text-anchor="middle">match.events</text>
+<text x="1061.0" y="231.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Key: trip_id</text>
+<text x="1061.0" y="251.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">DriverMatched</text>
+<text x="1061.0" y="270.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">MatchFailed</text>
+<rect x="954" y="314" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1061.0" y="340.0" font-size="14.5" font-weight="700" fill="#5B21B6" text-anchor="middle">payment.events</text>
+<text x="1061.0" y="359.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Key: trip_id</text>
+<text x="1061.0" y="379.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">PaymentSucceeded</text>
+<text x="1061.0" y="398.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">PaymentFailed</text>
+<rect x="954" y="442" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1061.0" y="468.0" font-size="14.5" font-weight="700" fill="#5B21B6" text-anchor="middle">driver.location</text>
+<text x="1061.0" y="487.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Key: h3_cell</text>
+<text x="1061.0" y="507.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">250k msg/s stream</text>
+<text x="1061.0" y="526.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">2h retention</text>
+<rect x="954" y="570" width="214" height="104" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1061.0" y="596.0" font-size="14.5" font-weight="700" fill="#5B21B6" text-anchor="middle">notifications.dlq</text>
+<text x="1061.0" y="615.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Dead Letter Queue</text>
+<text x="1061.0" y="635.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Failed Push / SMS</text>
+<text x="1061.0" y="654.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Auto Replay</text>
+<rect x="1226" y="10" width="364" height="704" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6"/>
+<text x="1244" y="36" font-size="15" font-weight="700" fill="#047857">&lt;&lt;subsystem&gt;&gt; Async Consumers</text>
+<rect x="1244" y="58" width="328" height="174" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1549" y="68" width="16" height="19" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<rect x="1544" y="71.5" width="8" height="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<rect x="1544" y="79" width="8" height="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<text x="1258" y="84" font-size="16" font-weight="700" fill="#0F172A">Payment Service</text>
+<text x="1258" y="107.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Payment Settlement Saga</text>
+<text x="1258" y="126.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Idempotency Key (trip_id)</text>
+<text x="1258" y="146.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Double-Entry Ledger + PSP CB</text>
+<rect x="1258" y="202" width="154.79999999999998" height="22" rx="5" fill="#EFF6FF" stroke="#059669" stroke-width="1.2"/>
+<text x="1335.4" y="217" font-size="11.8" font-weight="700" fill="#059669" text-anchor="middle">Saga + Idempotency</text>
+<rect x="1244" y="260" width="328" height="166" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1549" y="270" width="16" height="19" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="1544" y="273.5" width="8" height="4.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="1544" y="281" width="8" height="4.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<text x="1258" y="286" font-size="16" font-weight="700" fill="#0F172A">Notification Service</text>
+<text x="1258" y="309.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Push / SMS / Email Channels</text>
+<text x="1258" y="328.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Exponential Backoff Retries</text>
+<text x="1258" y="348.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Poison Msgs -&gt; Kafka DLQ</text>
+<rect x="1258" y="396" width="101.6" height="22" rx="5" fill="#EFF6FF" stroke="#D97706" stroke-width="1.2"/>
+<text x="1308.8" y="411" font-size="11.8" font-weight="700" fill="#D97706" text-anchor="middle">Async + DLQ</text>
+<rect x="1244" y="454" width="328" height="152" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1549" y="464" width="16" height="19" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<rect x="1544" y="467.5" width="8" height="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<rect x="1544" y="475" width="8" height="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+<text x="1258" y="480" font-size="16" font-weight="700" fill="#0F172A">Review &amp; History Svc</text>
+<text x="1258" y="503.0" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Consumes trip.events</text>
+<text x="1258" y="522.5" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">• Elasticsearch TripSummaryView</text>
+<rect x="1258" y="576" width="132.0" height="22" rx="5" fill="#EFF6FF" stroke="#059669" stroke-width="1.2"/>
+<text x="1324.0" y="591" font-size="11.8" font-weight="700" fill="#059669" text-anchor="middle">CQRS Read Model</text>
+<rect x="1244" y="628" width="328" height="66" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="1408" y="654" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">External Providers via ACL</text>
+<text x="1408" y="674" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Stripe PSP · Google Maps · FCM / Twilio</text>
+<path d="M 170 194 L 170 218" fill="none" stroke="#EA580C" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<path d="M 42 122 L 24 122 L 24 442 L 42 442" fill="none" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+<path d="M 298 118 L 380 118" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<circle cx="338" cy="118" r="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+<text x="338" y="102" font-size="12.5" font-weight="700" fill="#B45309" text-anchor="middle">IAuth</text>
+<path d="M 298 286 L 380 286" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<circle cx="338" cy="286" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="338" y="270" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">ITrip</text>
+<path d="M 298 446 L 380 446" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<circle cx="338" cy="446" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="338" y="430" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">IMatch</text>
+<path d="M 298 552 L 628 552 L 628 492 L 642 492" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="424.8" y="540.0" width="122.4" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="486.0" y="556.5" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">gRPC GPS Stream</text>
+<path d="M 760 224 L 760 186" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<circle cx="760" cy="205" r="5.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.1"/>
+<text x="816" y="210" font-size="12.5" font-weight="700" fill="#1D4ED8">IFareQuote</text>
+<path d="M 618 466 L 642 466" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<path d="M 878 272 L 912 272 L 912 110 L 954 110" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 618 418 L 632 418 L 632 374 L 924 374 L 924 238 L 954 238" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 878 494 L 954 494" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 1168 110 L 1244 110" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 1168 130 L 1208 130 L 1208 320 L 1244 320" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<path d="M 1168 148 L 1196 148 L 1196 520 L 1244 520" fill="none" stroke="#059669" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arrow-green)"/>
+<path d="M 1244 198 L 1218 198 L 1218 366 L 1168 366" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-green)"/>
+<path d="M 1168 386 L 1244 386" fill="none" stroke="#D97706" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arrow-amber)"/>
+<path d="M 1244 408 L 1212 408 L 1212 622 L 1168 622" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+<rect x="10" y="728" width="1580" height="34" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<path d="M 28 745 L 78 745" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<text x="90" y="750" font-size="13.5" font-weight="600" fill="#334155">Sync gRPC / REST</text>
+<circle cx="268" cy="745" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="284" y="750" font-size="13.5" font-weight="600" fill="#334155">Provided Interface</text>
+<path d="M 455 745 L 505 745" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<text x="517" y="750" font-size="13.5" font-weight="600" fill="#334155">Async Kafka Pub/Sub</text>
+<path d="M 710 745 L 760 745" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+<text x="772" y="750" font-size="13.5" font-weight="600" fill="#334155">Dead Letter Queue (DLQ)</text>
+<text x="1574" y="750" font-size="13.2" font-weight="700" fill="#475569" text-anchor="end">Sync только для &lt;200ms запросов · Всё остальное через Kafka</text>
+</svg>

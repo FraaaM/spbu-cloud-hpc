@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 770" width="1600" height="770" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+  </marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arrow-open-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="1600" height="770" fill="#FFFFFF"/>
+<rect x="10" y="10" width="166" height="408" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="93" y="35" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Client Apps</text>
+<rect x="22" y="52" width="142" height="104" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="93.0" y="86" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Rider App</text>
+<text x="93.0" y="107" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">iOS / Android</text>
+<text x="93.0" y="128" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">REST + WSS</text>
+<rect x="22" y="174" width="142" height="104" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="93.0" y="208" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Driver App</text>
+<text x="93.0" y="229" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">iOS / Android</text>
+<text x="93.0" y="250" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">GPS 4s + Offers</text>
+<rect x="22" y="296" width="142" height="104" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="93.0" y="330" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Web Ops</text>
+<text x="93.0" y="351" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">Browser SPA</text>
+<text x="93.0" y="372" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">KYC / Support</text>
+<rect x="204" y="10" width="190" height="408" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.8"/>
+<text x="299" y="35" font-size="15" font-weight="700" fill="#9A3412" text-anchor="middle">Edge &amp; Security</text>
+<rect x="218" y="52" width="162" height="74" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="299.0" y="79.0" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">CDN + WAF + LB</text>
+<text x="299.0" y="98.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">TLS 1.3 · GeoDNS</text>
+<rect x="218" y="144" width="162" height="118" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="299.0" y="171.0" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">API Gateway</text>
+<text x="299.0" y="190.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Kong / Envoy</text>
+<text x="299.0" y="210.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">JWT Offloading</text>
+<text x="299.0" y="229.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Rate Limiting</text>
+<rect x="218" y="280" width="162" height="122" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="299.0" y="307.0" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">WebSocket GW</text>
+<text x="299.0" y="326.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Stateful Edge</text>
+<text x="299.0" y="346.0" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">1M+ WSS Conns</text>
+<text x="299.0" y="365.5" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">GPS &amp; Live Push</text>
+<rect x="422" y="10" width="914" height="748" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.2"/>
+<rect x="422" y="10" width="914" height="36" rx="12" fill="#1D4ED8"/>
+<rect x="422" y="30" width="914" height="16" fill="#1D4ED8"/>
+<text x="440" y="34" font-size="15" font-weight="700" fill="#FFFFFF">Kubernetes Cluster — Orchestration · ClusterIP DNS Discovery · HPA / KEDA Auto-Scaling</text>
+<rect x="438" y="60" width="146" height="358" rx="9" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="511" y="84" font-size="15" font-weight="700" fill="#0369A1" text-anchor="middle">BFF Layer</text>
+<rect x="450" y="100" width="122" height="92" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="511.0" y="130" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Rider BFF</text>
+<text x="511.0" y="149" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Mobile</text>
+<text x="511.0" y="168" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">aggregation</text>
+<rect x="450" y="206" width="122" height="92" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="511.0" y="236" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Driver BFF</text>
+<text x="511.0" y="255" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Offers &amp;</text>
+<text x="511.0" y="274" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">shift API</text>
+<rect x="450" y="312" width="122" height="92" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="511.0" y="342" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Web Ops BFF</text>
+<text x="511.0" y="361" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Disputes &amp;</text>
+<text x="511.0" y="380" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">KYC views</text>
+<rect x="606" y="60" width="714" height="484" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="622" y="84" font-size="14.5" font-weight="700" fill="#334155">Domain Microservices — Strict "Database per Service" (Polyglot Persistence)</text>
+<rect x="620" y="98" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="630" y="109" width="178" height="74" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="719" y="139" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">User &amp; Identity</text>
+<text x="719" y="160" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">OAuth2 · KYC</text>
+<path d="M 808 146 L 832 146" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 834 120 L 834 172 A 55.0 8 0 0 0 944 172 L 944 120" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<ellipse cx="889.0" cy="120" rx="55.0" ry="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<path d="M 834 125 A 55.0 8 0 0 0 944 125" fill="none" stroke="#D97706" stroke-width="1" opacity="0.45"/>
+<text x="889.0" y="143.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+<text x="889.0" y="159.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Users</text>
+<rect x="620" y="208" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="630" y="219" width="178" height="74" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="719" y="249" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Trip Service</text>
+<text x="719" y="270" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">FSM · Outbox</text>
+<path d="M 808 256 L 832 256" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 834 230 L 834 282 A 55.0 8 0 0 0 944 282 L 944 230" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<ellipse cx="889.0" cy="230" rx="55.0" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M 834 235 A 55.0 8 0 0 0 944 235" fill="none" stroke="#2563EB" stroke-width="1" opacity="0.45"/>
+<text x="889.0" y="253.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+<text x="889.0" y="269.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Trips</text>
+<rect x="620" y="318" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="630" y="329" width="178" height="74" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="719" y="359" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Matching Svc</text>
+<text x="719" y="380" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">H3 · 15s Lock</text>
+<path d="M 808 366 L 832 366" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 834 340 L 834 392 A 55.0 8 0 0 0 944 392 L 944 340" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<ellipse cx="889.0" cy="340" rx="55.0" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M 834 345 A 55.0 8 0 0 0 944 345" fill="none" stroke="#2563EB" stroke-width="1" opacity="0.45"/>
+<text x="889.0" y="363.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Redis</text>
+<text x="889.0" y="379.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">NX Locks</text>
+<rect x="620" y="428" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="630" y="439" width="178" height="74" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="719" y="469" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Review/History</text>
+<text x="719" y="490" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">CQRS Read</text>
+<path d="M 808 476 L 832 476" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 834 450 L 834 502 A 55.0 8 0 0 0 944 502 L 944 450" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+<ellipse cx="889.0" cy="450" rx="55.0" ry="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+<path d="M 834 455 A 55.0 8 0 0 0 944 455" fill="none" stroke="#059669" stroke-width="1" opacity="0.45"/>
+<text x="889.0" y="473.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Elastic</text>
+<text x="889.0" y="489.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Views</text>
+<rect x="974" y="98" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="984" y="109" width="178" height="74" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1073" y="139" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Pricing &amp; Surge</text>
+<text x="1073" y="160" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">ETA · Maps CB</text>
+<path d="M 1162 146 L 1186 146" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 1188 120 L 1188 172 A 55.0 8 0 0 0 1298 172 L 1298 120" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<ellipse cx="1243.0" cy="120" rx="55.0" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M 1188 125 A 55.0 8 0 0 0 1298 125" fill="none" stroke="#2563EB" stroke-width="1" opacity="0.45"/>
+<text x="1243.0" y="143.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Redis+CH</text>
+<text x="1243.0" y="159.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Surge</text>
+<rect x="974" y="208" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="984" y="219" width="178" height="74" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1073" y="249" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Payment Svc</text>
+<text x="1073" y="270" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Saga · Ledger</text>
+<path d="M 1162 256 L 1186 256" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 1188 230 L 1188 282 A 55.0 8 0 0 0 1298 282 L 1298 230" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+<ellipse cx="1243.0" cy="230" rx="55.0" ry="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+<path d="M 1188 235 A 55.0 8 0 0 0 1298 235" fill="none" stroke="#059669" stroke-width="1" opacity="0.45"/>
+<text x="1243.0" y="253.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+<text x="1243.0" y="269.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Ledger</text>
+<rect x="974" y="318" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="984" y="329" width="178" height="74" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1073" y="359" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Notification</text>
+<text x="1073" y="380" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Push · DLQ</text>
+<path d="M 1162 366 L 1186 366" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 1188 340 L 1188 392 A 55.0 8 0 0 0 1298 392 L 1298 340" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<ellipse cx="1243.0" cy="340" rx="55.0" ry="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<path d="M 1188 345 A 55.0 8 0 0 0 1298 345" fill="none" stroke="#D97706" stroke-width="1" opacity="0.45"/>
+<text x="1243.0" y="363.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">PostgreSQL</text>
+<text x="1243.0" y="379.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Tokens</text>
+<rect x="974" y="428" width="334" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="984" y="439" width="178" height="74" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1073" y="469" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Location Svc</text>
+<text x="1073" y="490" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">250k RPS · H3</text>
+<path d="M 1162 476 L 1186 476" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 1188 450 L 1188 502 A 55.0 8 0 0 0 1298 502 L 1298 450" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<ellipse cx="1243.0" cy="450" rx="55.0" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M 1188 455 A 55.0 8 0 0 0 1298 455" fill="none" stroke="#2563EB" stroke-width="1" opacity="0.45"/>
+<text x="1243.0" y="473.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Redis+Scylla</text>
+<text x="1243.0" y="489.0" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Geo/90d</text>
+<rect x="438" y="574" width="882" height="74" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="879" y="603" font-size="16.5" font-weight="700" fill="#5B21B6" text-anchor="middle">Apache Kafka — Event Bus ("Smart Endpoints, Dumb Pipes")</text>
+<text x="879" y="631" font-size="13.8" font-weight="600" fill="#6D28D9" text-anchor="middle">driver.location (h3_cell)  ·  trip.events (trip_id)  ·  match.events  ·  payment.events  ·  notifications.dlq</text>
+<rect x="438" y="666" width="882" height="78" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+<text x="456" y="690" font-size="14" font-weight="700" fill="#0F172A">Observability &amp; Platform Plane (/health probes + OpenTelemetry SDK)</text>
+<rect x="456" y="700" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="556.0" y="722" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus + Grafana</text>
+<rect x="672" y="700" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="772.0" y="722" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="middle">Loki / ELK Logs</text>
+<rect x="888" y="700" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="988.0" y="722" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="middle">Jaeger Distributed Tracing</text>
+<rect x="1104" y="700" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="1204.0" y="722" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="middle">Vault · ConfigMaps · mTLS</text>
+<rect x="1364" y="10" width="226" height="534" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1477" y="35" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">External Systems</text>
+<rect x="1378" y="98" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="1477.0" y="128" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Maps &amp; Routing</text>
+<text x="1477.0" y="148" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Google Maps / OSRM</text>
+<text x="1477.0" y="168" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">[Circuit Breaker]</text>
+<rect x="1378" y="208" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="1477.0" y="238" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Stripe / Adyen</text>
+<text x="1477.0" y="258" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Card Auth &amp; Capture</text>
+<text x="1477.0" y="278" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">[Idempotent + CB]</text>
+<rect x="1378" y="318" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="1477.0" y="348" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Push / SMS / Email</text>
+<text x="1477.0" y="368" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">FCM · APNs · Twilio</text>
+<text x="1477.0" y="388" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">[Retry + DLQ]</text>
+<rect x="1378" y="428" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="1477.0" y="458" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Object Storage S3</text>
+<text x="1477.0" y="478" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Cold GPS Archive</text>
+<text x="1477.0" y="498" font-size="12.8" font-weight="500" fill="#475569" text-anchor="middle">Parquet &gt; 90 days</text>
+<path d="M 164 88 L 218 88" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<path d="M 164 210 L 188 210 L 188 188 L 218 188" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 164 348 L 194 348 L 194 218 L 218 218" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+<path d="M 164 128 L 182 128 L 182 324 L 218 324" fill="none" stroke="#0284C7" stroke-width="2.1" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+<path d="M 164 246 L 176 246 L 176 358 L 218 358" fill="none" stroke="#059669" stroke-width="2.1" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+<rect x="26.0" y="434.0" width="134.0" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="93.0" y="450.5" font-size="12.5" font-weight="700" fill="#1E40AF" text-anchor="middle">HTTPS + WSS Live</text>
+<path d="M 299 126 L 299 144" fill="none" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+<path d="M 380 180 L 408 180 L 408 146 L 450 146" fill="none" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+<path d="M 380 202 L 408 202 L 408 252 L 450 252" fill="none" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+<path d="M 380 226 L 408 226 L 408 358 L 450 358" fill="none" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+<path d="M 299 402 L 299 612 L 438 612" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+<rect x="213.9" y="502.0" width="170.2" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="299.0" y="518.5" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="middle">WSS Fan-out &lt;-&gt; Kafka</text>
+<path d="M 380 380 L 406 380 L 406 534 L 962 534 L 962 476 L 974 476" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="411.0" y="522.0" width="205.9" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="514.0" y="538.5" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">gRPC GPS Stream -&gt; Location</text>
+<path d="M 572 146 L 620 146" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<path d="M 572 252 L 620 252" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<path d="M 572 358 L 620 358" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="567.0" y="106.0" width="56.0" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="595.0" y="122.5" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">gRPC</text>
+<path d="M 700 544 L 700 574" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+<path d="M 1190 544 L 1190 574" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+<rect x="791.0" y="547.0" width="308.0" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="945.0" y="563.5" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="middle">Async Pub / Sub (Outbox CDC &amp; Consumers)</text>
+<path d="M 1308 146 L 1378 146" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<path d="M 1308 256 L 1378 256" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+<path d="M 1308 366 L 1378 366" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<path d="M 1308 476 L 1378 476" fill="none" stroke="#475569" stroke-width="2.1" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+<rect x="1315.0" y="108.0" width="56.0" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1343.0" y="124.5" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">HTTPS</text>
+<rect x="1315.0" y="218.0" width="56.0" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1343.0" y="234.5" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">HTTPS</text>
+<rect x="1315.0" y="328.0" width="56.0" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1343.0" y="344.5" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle">HTTPS</text>
+<rect x="1311.7" y="438.0" width="62.7" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1343.0" y="454.5" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">Parquet</text>
+</svg>

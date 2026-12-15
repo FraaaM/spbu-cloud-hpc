@@ -7,3 +7,4 @@
 1. [1-cloud-vm](./1-cloud-vm) — развёртывание веб-сервиса на облачной ВМ (Yandex Cloud, IaaS)
 2. [3-docker-basics](./3-docker-basics) - основы контейнеризации: сеть из двух Docker-контейнеров (PostgreSQL и HTTP точка входа)
 3. [4-kubernetes-basics](./4-kubernetes-basics) - базовые возможности Kubernetes: развертывание реплицируемого backend и внешнего frontend (Deployment, ClusterIP, LoadBalancer)
+4. [5-msa-high-level-design](./5-msa-high-level-design) - высокоуровневое проектирование микросервисной архитектуры (MSA High-Level Design): платформа заказа поездок RideFlow (кейс Uber), оценки нагрузки и данных, DDD-декомпозиция и UML-диаграммы

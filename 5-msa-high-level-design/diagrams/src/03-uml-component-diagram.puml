@@ -1,0 +1,94 @@
+@startuml 03-uml-component-diagram
+!theme plain
+title RideFlow — UML Component Diagram (Interfaces, Sync gRPC vs Async Kafka & Resilience)
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+
+package "Edge & BFF Components" {
+  component [API Gateway] as GW
+  component [WebSocket Gateway] as WS
+  component [Rider BFF] as RBFF
+  component [Driver BFF] as DBFF
+}
+
+package "Core Service Components" {
+  component [Trip Service] as TRIP {
+    component [Trip State Machine]
+    component [Outbox Relay (CDC)]
+  }
+
+  component [Matching Service] as MATCH {
+    component [H3 Candidate Ranker]
+    component [Distributed Lock Mgr]
+  }
+
+  component [Location Service] as LOC {
+    component [GPS Ingestion Engine]
+    component [Geo Query Engine]
+  }
+
+  component [Pricing & Surge Service] as PRICE {
+    component [Fare Calculator]
+    component [Surge Aggregator]
+    component [Maps Circuit Breaker]
+  }
+
+  component [Payment Service] as PAY {
+    component [Saga Payment Handler]
+    component [Double-Entry Ledger]
+    component [PSP Circuit Breaker]
+  }
+
+  component [Notification Service] as NOTIF
+  component [Review & History Service\n(CQRS Read Model)] as REV
+  component [User & Identity Service] as IAM
+}
+
+interface "REST / JSON\n(JWT Verified)" as I_REST
+interface "gRPC: FareQuoteAPI" as I_PRICE
+interface "gRPC: GeoSearchAPI" as I_GEO
+interface "gRPC: AuthVerifyAPI" as I_IAM
+interface "Kafka: trip.events" as T_TRIP
+interface "Kafka: match.events" as T_MATCH
+interface "Kafka: payment.events" as T_PAY
+interface "Kafka: driver.location" as T_LOC
+
+GW -down- I_REST
+I_REST )-down- RBFF
+I_REST )-down- DBFF
+
+RBFF --> TRIP : gRPC
+RBFF --> PRICE : gRPC
+RBFF --> REV : REST
+DBFF --> MATCH : gRPC
+DBFF --> TRIP : gRPC
+WS --> LOC : gRPC Stream
+
+PRICE -up- I_PRICE
+TRIP ..> I_PRICE : uses
+
+LOC -up- I_GEO
+MATCH ..> I_GEO : uses
+
+IAM -up- I_IAM
+GW ..> I_IAM : JWKS / Token Check
+
+TRIP -down-> T_TRIP : publishes (Outbox)
+T_TRIP --> MATCH : subscribes
+T_TRIP --> PAY : subscribes
+T_TRIP --> NOTIF : subscribes
+T_TRIP --> REV : subscribes
+
+MATCH -down-> T_MATCH : publishes
+T_MATCH --> TRIP : subscribes
+T_MATCH --> WS : subscribes (Driver Offer)
+
+PAY -down-> T_PAY : publishes
+T_PAY --> TRIP : subscribes
+T_PAY --> NOTIF : subscribes
+
+LOC -down-> T_LOC : publishes
+T_LOC --> PRICE : subscribes (Supply Heatmap)
+T_LOC --> WS : subscribes (Active Trip Track)
+
+@enduml

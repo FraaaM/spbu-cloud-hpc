@@ -1,0 +1,68 @@
+@startuml 04-uml-sequence-ride-matching
+!theme plain
+title UML Sequence Diagram #1 — Ride Request, Dynamic Pricing & Driver Matching Flow
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+autonumber
+
+actor "Rider App" as RIDER
+participant "API Gateway\n(JWT + Rate Limit)" as GW
+participant "Rider BFF" as RBFF
+participant "Pricing Service\n(+ Circuit Breaker)" as PRICE
+participant "Trip Service\n(PostgreSQL + Outbox)" as TRIP
+queue "Kafka\n(trip.events)" as KAFKA
+participant "Matching Service\n(Redis Locks)" as MATCH
+participant "Location Service\n(Redis Geo H3)" as LOC
+participant "WebSocket GW" as WSGW
+actor "Driver App" as DRIVER
+
+== Phase 1: Fare & ETA Estimate (Synchronous, < 200ms) ==
+RIDER -> GW : POST /v1/rider/estimates (pickup, dropoff)
+GW -> GW : Verify JWT Access Token & Rate Limit
+GW -> RBFF : Forward request (X-User-Id, traceparent)
+RBFF -> PRICE : gRPC GetFareAndEta(pickup, dropoff)
+alt Maps API Healthy (Circuit Closed)
+  PRICE -> PRICE : Fetch route from Maps API + Redis H3 Surge Multiplier
+else Maps API Degraded (Circuit Open — Graceful Degradation)
+  PRICE -> PRICE : Fallback: Haversine distance * avg city speed + cached surge
+end
+PRICE --> RBFF : quote_id, price_range, eta_min, surge_1.4x
+RBFF --> RIDER : 200 OK (Fare & ETA Estimate)
+
+== Phase 2: Ride Request & Async Matching ==
+RIDER -> GW : POST /v1/rider/trips (quote_id, Idempotency-Key)
+GW -> RBFF : Forward authenticated request
+RBFF -> TRIP : gRPC CreateTrip(rider_id, pickup, dropoff, quote_id)
+activate TRIP
+TRIP -> TRIP : ACID TX: INSERT trip(status=REQUESTED)\n+ INSERT outbox(TripRequested)
+TRIP --> RBFF : 202 Accepted (trip_id, status=MATCHING)
+deactivate TRIP
+RBFF --> RIDER : 202 Accepted (trip_id, subscribe via WSS)
+
+TRIP ->> KAFKA : CDC Outbox Relay -> TripRequested(trip_id, h3_cell)
+KAFKA ->> MATCH : Consume TripRequested
+activate MATCH
+MATCH -> LOC : gRPC FindNearbyAvailableDrivers(h3_cell, k_ring=2)
+LOC --> MATCH : Ranked candidates [Driver_A, Driver_B, Driver_C]
+
+loop For each candidate driver (up to 60s matching window)
+  MATCH -> MATCH : Redis SET lock:driver:{id} trip_id NX EX 15\n(Prevents double-booking!)
+  MATCH ->> WSGW : Push RideOffer(trip_id, pickup, fare, ttl=15s)
+  WSGW ->> DRIVER : WSS RideOffer Alert
+  alt Driver Accepts within 15s
+    DRIVER -> WSGW : AcceptOffer(trip_id)
+    WSGW -> MATCH : ConfirmAccept(trip_id, driver_id)
+    MATCH ->> KAFKA : Publish DriverMatched(trip_id, driver_id)
+    break Matching succeeded
+  else Driver Declines or 15s Timeout
+    MATCH -> MATCH : Release Redis lock & try next candidate
+  end
+end
+deactivate MATCH
+
+== Phase 3: Confirmation & Live Tracking ==
+KAFKA ->> TRIP : Consume DriverMatched -> UPDATE status=ACCEPTED
+KAFKA ->> WSGW : Push TripAccepted(driver_info, eta)
+WSGW ->> RIDER : WSS Driver Assigned + Live Location Stream
+
+@enduml

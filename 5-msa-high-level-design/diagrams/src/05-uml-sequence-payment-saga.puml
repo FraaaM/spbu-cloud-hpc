@@ -1,0 +1,60 @@
+@startuml 05-uml-sequence-payment-saga
+!theme plain
+title UML Sequence Diagram #2 — Trip Completion, Transactional Outbox & Payment Settlement Saga
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+autonumber
+
+actor "Driver App" as DRIVER
+participant "Driver BFF" as DBFF
+participant "Trip Service\n(PostgreSQL)" as TRIP
+participant "Debezium CDC\n(Outbox Relay)" as CDC
+queue "Apache Kafka\n(trip / payment topics)" as KAFKA
+participant "Payment Service\n(ACID Ledger + CB)" as PAY
+participant "External PSP\n(Stripe / Adyen)" as PSP
+participant "Notification Service\n(Push / Email + DLQ)" as NOTIF
+participant "Review & History\n(CQRS Read Model)" as REV
+actor "Rider App" as RIDER
+
+== Step 1: Atomic Trip Completion via Transactional Outbox ==
+DRIVER -> DBFF : POST /v1/driver/trips/{id}/complete (final_coords)
+DBFF -> TRIP : gRPC CompleteTrip(trip_id, final_coords)
+activate TRIP
+TRIP -> TRIP : Begin PostgreSQL ACID Transaction\n1) UPDATE trips SET status='COMPLETED', final_fare=24.50\n2) INSERT outbox_events (type='TripCompleted', trip_id)\nCommit TX (Zero Dual-Write Risk!)
+TRIP --> DBFF : 200 OK (trip completed, payment_status=PENDING)
+deactivate TRIP
+DBFF --> DRIVER : 200 OK (Trip Completed)
+
+CDC -> TRIP : Tail WAL / Read outbox_events
+CDC ->> KAFKA : Publish TripCompleted (key=trip_id)
+
+== Step 2: Parallel Asynchronous Fan-Out (CQRS + Saga Trigger) ==
+par CQRS Read Model Update
+  KAFKA ->> REV : Consume TripCompleted
+  REV -> REV : Upsert denormalized TripSummaryView\nin Elasticsearch / MongoDB
+else Payment Settlement Saga
+  KAFKA ->> PAY : Consume TripCompleted
+  activate PAY
+  PAY -> PAY : Idempotency Check (trip_id already processed?)
+  PAY -> PAY : Record PENDING PaymentTransaction in PostgreSQL
+  PAY -> PSP : POST /charges (amount=24.50, Idempotency-Key=trip_id)\n[Protected by Circuit Breaker + Timeout]
+
+  alt Happy Path: PSP Charge Succeeded
+    PSP --> PAY : 200 OK (charge_id, status=CAPTURED)
+    PAY -> PAY : ACID TX: Mark Payment=PAID\n+ Credit Driver Ledger (+19.60, 80% share)\n+ Platform Fee Ledger (+4.90)\n+ INSERT outbox(PaymentSucceeded)
+    PAY ->> KAFKA : Publish PaymentSucceeded(trip_id, receipt_url)
+    KAFKA ->> TRIP : Consume PaymentSucceeded -> payment_status=PAID
+    KAFKA ->> NOTIF : Consume PaymentSucceeded -> Send Email/Push Receipt
+    NOTIF ->> RIDER : Push & Email Receipt + Rate Driver Prompt
+  else Compensating Path: Card Declined / Insufficient Funds
+    PSP --> PAY : 402 Payment Failed (insufficient_funds)
+    PAY -> PAY : ACID TX: Mark Payment=FAILED\n+ Record Rider Arrears Debt\n+ Guarantee Driver Payout from Platform Escrow\n+ INSERT outbox(PaymentFailed)
+    PAY ->> KAFKA : Publish PaymentFailed(trip_id, reason)
+    KAFKA ->> TRIP : Compensate: Set payment_status=PAYMENT_DUE\n(Block new rides until settled; physical trip remains COMPLETED)
+    KAFKA ->> NOTIF : Consume PaymentFailed -> Prompt Rider to Update Card
+    NOTIF ->> RIDER : Push Alert: Payment Failed — Update Card
+  end
+  deactivate PAY
+end
+
+@enduml

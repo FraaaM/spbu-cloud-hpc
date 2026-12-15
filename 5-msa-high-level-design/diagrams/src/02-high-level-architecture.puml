@@ -1,0 +1,130 @@
+@startuml 02-high-level-architecture
+!theme plain
+title RideFlow — High-Level Microservices Architecture (C4 Container View)
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam componentStyle rectangle
+
+package "Client Applications" #F8FAFC {
+  [Rider Mobile App\n(iOS / Android)] as RIDER
+  [Driver Mobile App\n(iOS / Android)] as DRIVER
+  [Web Ops / Support Portal\n(SPA Browser)] as WEB
+}
+
+package "Edge & Security Layer" #FFF7ED {
+  [CDN + WAF + L7 LB] as EDGE
+  [API Gateway\n(Kong / Envoy)\nTLS, JWT Auth, Rate Limit] as APIGW
+  [WebSocket Gateway\n(1M+ Persistent Conns)] as WSGW
+}
+
+package "Kubernetes Cluster (Orchestration, HPA, Server-Side Discovery)" #EFF6FF {
+  package "BFF Layer (Backends for Frontends)" #E0F2FE {
+    [Rider BFF] as RBFF
+    [Driver BFF] as DBFF
+    [Web Ops BFF] as WBFF
+  }
+
+  package "Core Microservices (Database per Service)" #FFFFFF {
+    [User & Identity Service] as USR_SVC
+    database "PostgreSQL\n(Users & KYC)" as USR_DB
+
+    [Location Service\n(250k RPS peak)] as LOC_SVC
+    database "Redis Geo\n(H3 Hot)" as LOC_REDIS
+    database "ScyllaDB\n(90d Tracks)" as LOC_SCYLLA
+
+    [Pricing & Surge Service] as PRC_SVC
+    database "Redis + ClickHouse\n(Surge & OLAP)" as PRC_DB
+
+    [Matching Service] as MCH_SVC
+    database "Redis\n(Driver Locks)" as MCH_DB
+
+    [Trip Service] as TRP_SVC
+    database "PostgreSQL\n(Trips + Outbox)" as TRP_DB
+
+    [Payment Service] as PAY_SVC
+    database "PostgreSQL\n(ACID Ledger)" as PAY_DB
+
+    [Notification Service] as NTF_SVC
+    database "PostgreSQL\n(Tokens & Log)" as NTF_DB
+
+    [Review & History Service\n(CQRS Read Model)] as REV_SVC
+    database "Elasticsearch / MongoDB\n(Trip Views)" as REV_DB
+  }
+
+  queue "Apache Kafka Event Bus\n(driver.location, trip.events, payment.events, notifications)" as KAFKA
+
+  package "Observability Plane" #F5F3FF {
+    [OpenTelemetry Collector] as OTEL
+    [Prometheus + Grafana\n(Metrics)] as PROM
+    [Loki / ELK\n(Logs)] as LOGS
+    [Jaeger / Tempo\n(Tracing)] as TRACE
+  }
+}
+
+package "External Systems" #F1F5F9 {
+  [Maps & Routing API\n(Google Maps / OSRM)] as MAPS
+  [Payment Provider\n(Stripe / Adyen)] as STRIPE
+  [FCM / APNs / Twilio] as PUSH
+  storage "Object Storage (S3)\nCold GPS Archive" as S3
+}
+
+RIDER --> EDGE : HTTPS
+DRIVER --> EDGE : HTTPS
+WEB --> EDGE : HTTPS
+RIDER <--> WSGW : WSS (Live Tracking)
+DRIVER <--> WSGW : WSS (GPS 4s / Offers)
+
+EDGE --> APIGW
+APIGW --> RBFF
+APIGW --> DBFF
+APIGW --> WBFF
+
+RBFF --> USR_SVC : gRPC
+RBFF --> PRC_SVC : gRPC
+RBFF --> TRP_SVC : gRPC
+RBFF --> REV_SVC : REST
+
+DBFF --> USR_SVC : gRPC
+DBFF --> MCH_SVC : gRPC
+DBFF --> TRP_SVC : gRPC
+DBFF --> PAY_SVC : REST
+
+WBFF --> TRP_SVC : REST
+WBFF --> PAY_SVC : REST
+WBFF --> USR_SVC : REST
+WBFF --> REV_SVC : REST
+
+WSGW --> LOC_SVC : gRPC Stream
+WSGW <--> KAFKA : Offer / Tracking Fanout
+
+USR_SVC --> USR_DB
+LOC_SVC --> LOC_REDIS
+LOC_SVC --> LOC_SCYLLA
+LOC_SCYLLA -.-> S3 : Cold Export
+PRC_SVC --> PRC_DB
+MCH_SVC --> MCH_DB
+TRP_SVC --> TRP_DB
+PAY_SVC --> PAY_DB
+NTF_SVC --> NTF_DB
+REV_SVC --> REV_DB
+
+TRP_SVC --> PRC_SVC : gRPC (Quote)
+MCH_SVC --> LOC_SVC : gRPC (H3 Search)
+
+LOC_SVC --> KAFKA : driver.location.updated
+TRP_SVC --> KAFKA : Outbox -> trip.events
+MCH_SVC <--> KAFKA : match.events
+PAY_SVC <--> KAFKA : payment.events
+PRC_SVC <-- KAFKA : supply/demand
+NTF_SVC <-- KAFKA : alerts/receipts
+REV_SVC <-- KAFKA : CQRS projections
+
+PRC_SVC --> MAPS : HTTPS (Circuit Breaker)
+PAY_SVC --> STRIPE : HTTPS (Idempotent)
+NTF_SVC --> PUSH : HTTPS (Retry + DLQ)
+
+OTEL --> PROM
+OTEL --> LOGS
+OTEL --> TRACE
+
+@enduml

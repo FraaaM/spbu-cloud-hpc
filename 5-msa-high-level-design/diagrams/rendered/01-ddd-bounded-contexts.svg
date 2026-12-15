@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 770" width="1600" height="770" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+  </marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arrow-open-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="1600" height="770" fill="#FFFFFF"/>
+<rect x="12" y="10" width="1576" height="286" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="28" y="36" font-size="15.5" font-weight="700" fill="#1D4ED8">CORE DOMAIN — Ключевые домены и основные драйверы масштабирования</text>
+<rect x="28" y="50" width="356" height="206" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="28" y="50" width="356" height="40" rx="10" fill="#DBEAFE"/>
+<rect x="28" y="76" width="356" height="14" fill="#DBEAFE"/>
+<text x="206.0" y="77" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Geospatial Tracking</text>
+<text x="44" y="114" font-size="14.5" font-weight="700" fill="#2563EB">Location Service</text>
+<text x="44" y="140" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• DriverLocation (Aggregate)</text>
+<text x="44" y="163" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• H3GeoCell (Value Object)</text>
+<text x="44" y="186" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• RouteTrack (Entity)</text>
+<line x1="42" y1="214" x2="370" y2="214" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="44" y="238" font-size="13.5" font-weight="700" fill="#0F172A">Redis Geo + ScyllaDB | 250k RPS</text>
+<rect x="414" y="50" width="356" height="206" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="414" y="50" width="356" height="40" rx="10" fill="#DBEAFE"/>
+<rect x="414" y="76" width="356" height="14" fill="#DBEAFE"/>
+<text x="592.0" y="77" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Dispatch &amp; Matching</text>
+<text x="430" y="114" font-size="14.5" font-weight="700" fill="#2563EB">Matching Service</text>
+<text x="430" y="140" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• MatchRequest (Aggregate)</text>
+<text x="430" y="163" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• DriverOffer (15s TTL)</text>
+<text x="430" y="186" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• DriverHoldLock (Redis NX)</text>
+<line x1="428" y1="214" x2="756" y2="214" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="430" y="238" font-size="13.5" font-weight="700" fill="#0F172A">Redis Distributed Locks</text>
+<rect x="800" y="50" width="356" height="206" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="800" y="50" width="356" height="40" rx="10" fill="#DBEAFE"/>
+<rect x="800" y="76" width="356" height="14" fill="#DBEAFE"/>
+<text x="978.0" y="77" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Trip Management</text>
+<text x="816" y="114" font-size="14.5" font-weight="700" fill="#2563EB">Trip Service</text>
+<text x="816" y="140" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• Trip (Aggregate Root)</text>
+<text x="816" y="163" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• TripStateTransition (FSM)</text>
+<text x="816" y="186" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• OutboxEvent (Atomic CDC)</text>
+<line x1="814" y1="214" x2="1142" y2="214" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="816" y="238" font-size="13.5" font-weight="700" fill="#0F172A">PostgreSQL (Sharded) | ACID</text>
+<rect x="1186" y="50" width="356" height="206" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1186" y="50" width="356" height="40" rx="10" fill="#DBEAFE"/>
+<rect x="1186" y="76" width="356" height="14" fill="#DBEAFE"/>
+<text x="1364.0" y="77" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Pricing &amp; ETA</text>
+<text x="1202" y="114" font-size="14.5" font-weight="700" fill="#2563EB">Pricing &amp; Surge Service</text>
+<text x="1202" y="140" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• FareQuote (Aggregate)</text>
+<text x="1202" y="163" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• SurgeZone (H3 Heatmap)</text>
+<text x="1202" y="186" font-size="14" font-weight="400" fill="#334155" text-anchor="start">• PricingRule (Value Obj)</text>
+<line x1="1200" y1="214" x2="1528" y2="214" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="1202" y="238" font-size="13.5" font-weight="700" fill="#0F172A">Redis + ClickHouse OLAP</text>
+<rect x="12" y="354" width="770" height="220" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="28" y="380" font-size="15.5" font-weight="700" fill="#047857">SUPPORTING DOMAIN — Платежи и CQRS-аналитика</text>
+<rect x="28" y="394" width="358" height="164" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<rect x="28" y="394" width="358" height="38" rx="10" fill="#D1FAE5"/>
+<rect x="28" y="418" width="358" height="14" fill="#D1FAE5"/>
+<text x="207.0" y="420" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">Payments &amp; Ledger</text>
+<text x="44" y="456" font-size="14.5" font-weight="700" fill="#059669">Payment Service</text>
+<text x="44" y="482" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• PaymentTransaction (Aggregate)</text>
+<text x="44" y="504" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• Double-Entry Ledger + Idempotency</text>
+<text x="44" y="540" font-size="13.5" font-weight="700" fill="#0F172A">PostgreSQL (Strict ACID)</text>
+<rect x="408" y="394" width="358" height="164" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<rect x="408" y="394" width="358" height="38" rx="10" fill="#D1FAE5"/>
+<rect x="408" y="418" width="358" height="14" fill="#D1FAE5"/>
+<text x="587.0" y="420" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">Ratings &amp; History (CQRS)</text>
+<text x="424" y="456" font-size="14.5" font-weight="700" fill="#059669">Review &amp; History Service</text>
+<text x="424" y="482" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• TripSummaryView (Read Model)</text>
+<text x="424" y="504" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• Rating &amp; DriverScore</text>
+<text x="424" y="540" font-size="13.5" font-weight="700" fill="#0F172A">Elasticsearch / MongoDB</text>
+<rect x="804" y="354" width="784" height="220" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="820" y="380" font-size="15.5" font-weight="700" fill="#B45309">GENERIC DOMAIN — Доступ и коммуникации</text>
+<rect x="820" y="394" width="362" height="164" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+<rect x="820" y="394" width="362" height="38" rx="10" fill="#FEF3C7"/>
+<rect x="820" y="418" width="362" height="14" fill="#FEF3C7"/>
+<text x="1001.0" y="420" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">Identity &amp; Access</text>
+<text x="836" y="456" font-size="14.5" font-weight="700" fill="#B45309">User &amp; Identity Service</text>
+<text x="836" y="482" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• User / AuthSession (OAuth2/JWT)</text>
+<text x="836" y="504" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• RiderProfile, DriverProfile, KYC</text>
+<text x="836" y="540" font-size="13.5" font-weight="700" fill="#0F172A">PostgreSQL + Redis</text>
+<rect x="1204" y="394" width="362" height="164" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1204" y="394" width="362" height="38" rx="10" fill="#FEF3C7"/>
+<rect x="1204" y="418" width="362" height="14" fill="#FEF3C7"/>
+<text x="1385.0" y="420" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">Notifications</text>
+<text x="1220" y="456" font-size="14.5" font-weight="700" fill="#B45309">Notification Service</text>
+<text x="1220" y="482" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• DeliveryAttempt &amp; DeviceToken</text>
+<text x="1220" y="504" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">• Templates + Retry / Kafka DLQ</text>
+<text x="1220" y="540" font-size="13.5" font-weight="700" fill="#0F172A">PostgreSQL + Kafka DLQ</text>
+<rect x="12" y="628" width="1576" height="92" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="28" y="652" font-size="14.5" font-weight="700" fill="#475569">EXTERNAL SYSTEMS — Изолированы через Anti-Corruption Layer (ACL)</text>
+<rect x="28" y="662" width="490" height="48" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="273.0" y="691" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Payment Provider (Stripe / Adyen) — PCI-DSS &amp; Idempotent</text>
+<rect x="555" y="662" width="490" height="48" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="800.0" y="691" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Maps &amp; Routing API (Google Maps / OSRM) — Circuit Breaker</text>
+<rect x="1082" y="662" width="490" height="48" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="1327.0" y="691" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Push / SMS / Email (FCM, APNs, Twilio) — Retry + DLQ</text>
+<path d="M 384 156 L 414 156" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<rect x="371.0" y="116.0" width="56.0" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="399.0" y="132.5" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">gRPC</text>
+<path d="M 770 144 L 800 144" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="4,3" marker-end="url(#arrow-purple)"/>
+<path d="M 800 168 L 770 168" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="4,3" marker-end="url(#arrow-purple)"/>
+<rect x="757.0" y="106.0" width="56.0" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="785.0" y="122.5" font-size="11.5" font-weight="700" fill="#6D28D9" text-anchor="middle">Kafka</text>
+<path d="M 1156 156 L 1186 156" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<rect x="1143.0" y="116.0" width="56.0" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="1171.0" y="132.5" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">gRPC</text>
+<path d="M 206 256 L 206 276 L 1364 276 L 1364 256" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<rect x="396.6" y="264.0" width="386.9" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="590.0" y="280.5" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">[U/D] driver.location.updated (Supply Density Stream)</text>
+<path d="M 880 256 L 880 312 L 206 312 L 206 394" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+<rect x="223.5" y="300.0" width="373.0" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="410.0" y="316.5" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">[U/D] Payment Saga: TripCompleted &lt;-&gt; Paid / Failed</text>
+<path d="M 930 256 L 930 338 L 586 338 L 586 394" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-green)"/>
+<rect x="677.9" y="326.0" width="164.2" height="24" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/><text x="760.0" y="342.5" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">[U/D] CQRS Projection</text>
+<path d="M 1000 394 L 1000 256" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<rect x="992.9" y="326.0" width="150.2" height="24" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="1068.0" y="342.5" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">[OHS] JWT / Profile</text>
+<path d="M 1110 256 L 1110 312 L 1385 312 L 1385 394" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<rect x="1179.0" y="300.0" width="192.0" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="1275.0" y="316.5" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="middle">[U/D] Trip Alerts (Kafka)</text>
+<path d="M 1542 156 L 1572 156 L 1572 588 L 800 588 L 800 662" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+<rect x="693.6" y="596.0" width="212.9" height="24" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/><text x="800.0" y="612.5" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">&lt;&lt;ACL&gt;&gt; Maps Circuit Breaker</text>
+<path d="M 206 558 L 206 662" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+<rect x="117.0" y="596.0" width="178.1" height="24" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/><text x="206.0" y="612.5" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">&lt;&lt;ACL&gt;&gt; Idempotent + CB</text>
+<path d="M 1385 558 L 1385 662" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+<rect x="1275.1" y="596.0" width="219.8" height="24" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/><text x="1385.0" y="612.5" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">&lt;&lt;ACL&gt;&gt; Channel Adapter + DLQ</text>
+<rect x="12" y="730" width="1576" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<path d="M 30 746 L 80 746" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<text x="92" y="751" font-size="13.5" font-weight="600" fill="#334155">Sync gRPC / OHS</text>
+<path d="M 250 746 L 300 746" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+<text x="312" y="751" font-size="13.5" font-weight="600" fill="#334155">Async Kafka Events (Published Language)</text>
+<path d="M 640 746 L 690 746" fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+<text x="702" y="751" font-size="13.5" font-weight="600" fill="#334155">Anti-Corruption Layer (ACL)</text>
+<text x="1570" y="751" font-size="13.5" font-weight="700" fill="#1E40AF" text-anchor="end">Low Coupling + High Cohesion</text>
+</svg>

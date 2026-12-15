@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RideFlow - MSA High-Level Design</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: var(--text);
+    }
+
+    /* Viewport container above bottom controls bar */
+    .viewport {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    /* Fixed 1600x864 logical slide canvas scaled uniformly to fit ANY screen */
+    .stage {
+      width: 1600px;
+      height: 864px;
+      flex-shrink: 0;
+      transform-origin: center center;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 1600px;
+      height: 864px;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide.active { display: flex; }
+
+    /* Hero Slide 1 */
+    .slide.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #ffffff;
+      justify-content: center;
+      padding: 58px 80px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #bfdbfe;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 26px;
+      width: fit-content;
+    }
+    .hero h1 {
+      font-size: 76px;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 24px;
+      max-width: 1400px;
+    }
+    .hero p.lead {
+      font-size: 30px;
+      color: #cbd5e1;
+      max-width: 1320px;
+      line-height: 1.45;
+      margin-bottom: 46px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 1440px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 26px 26px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-stat .val { font-size: 44px; font-weight: 800; color: #93c5fd; margin-bottom: 8px; }
+    .hero-stat .lbl { font-size: 20px; color: #e2e8f0; line-height: 1.35; }
+
+    /* Standard Slide Header */
+    .slide-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .slide-header .title-wrap h2 {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .slide-header .title-wrap p {
+      font-size: 19px;
+      color: #94a3b8;
+    }
+    .step-pill {
+      background: #1e40af;
+      color: #dbeafe;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      padding: 20px 32px 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card.blue { background: var(--blue-soft); border-color: #bfdbfe; }
+    .card.green { background: var(--green-soft); border-color: #a7f3d0; }
+    .card.amber { background: var(--amber-soft); border-color: #fde68a; }
+    .card.purple { background: var(--purple-soft); border-color: #ddd6fe; }
+
+    .card h3 {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 22.5px;
+      line-height: 1.42;
+      color: #334155;
+    }
+    .card.compact { padding: 18px 24px; gap: 11px; }
+    .card.compact h3 { font-size: 23.5px; }
+    .card.compact ul {
+      gap: 10px;
+      font-size: 20.8px;
+      line-height: 1.38;
+    }
+    .card li::before {
+      content: "- ";
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .card.green li::before { color: var(--green); }
+    .card.amber li::before { color: var(--amber); }
+    .card.purple li::before { color: var(--purple); }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--blue);
+      border-radius: 12px;
+      padding: 15px 20px;
+    }
+    .kpi-card.green { border-top-color: var(--green); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.purple { border-top-color: var(--purple); }
+    .kpi-card .k-val { font-size: 38px; font-weight: 800; color: var(--text); }
+    .kpi-card .k-lbl { font-size: 18.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+    .kpi-card .k-sub { font-size: 16px; color: #64748b; margin-top: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 18.5px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 13px;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    td {
+      padding: 12.5px 13px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      vertical-align: middle;
+      line-height: 1.32;
+    }
+    table.table-lg { font-size: 20px; }
+    table.table-lg th { padding: 13px 15px; }
+    table.table-lg td { padding: 12.5px 15px; }
+    tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag.cp { background: #dcfce7; color: #065f46; }
+    .tag.ap { background: #dbeafe; color: #1e40af; }
+
+    .callout {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 24px;
+      font-size: 20px;
+      line-height: 1.42;
+      border-left: 5px solid #3b82f6;
+      flex-shrink: 0;
+    }
+    .callout strong { color: #93c5fd; }
+
+    /* Seamless Diagram Slides */
+    .slide.diagram-slide .slide-header {
+      padding: 12px 32px;
+    }
+    .slide.diagram-slide .slide-header .title-wrap h2 {
+      font-size: 30px;
+    }
+    .slide.diagram-slide .slide-header .title-wrap p {
+      font-size: 17.5px;
+    }
+    .slide.diagram-slide .slide-body {
+      padding: 6px 12px 10px;
+      gap: 6px;
+      background: #ffffff;
+    }
+    .diagram-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .diagram-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+    .diagram-note {
+      font-size: 18.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      margin: 0 -12px -10px;
+      padding: 9px 26px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Controls Bar */
+    .controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 42px;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      color: #cbd5e1;
+      font-size: 14px;
+      z-index: 20;
+    }
+    .controls .btn-group { display: flex; gap: 8px; align-items: center; }
+    .controls button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { background: #334155; }
+    .progress-track {
+      position: fixed;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #1e293b;
+      z-index: 21;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.2s ease;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.95);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- СЛАЙД 1 -->
+      <section class="slide hero active">
+        <div class="hero-badge">СПбГУ · Облачные и высокопроизводительные вычисления · Задание 5</div>
+        <h1>RideFlow: MSA High-Level Design</h1>
+        <p class="lead">
+          Высокоуровневое проектирование микросервисной архитектуры для платформы заказа поездок (кейс Uber):
+          декомпозиция по DDD, оценки трафика и данных, паттерны MSA, выбор БД и масштабирование в Kubernetes.
+        </p>
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <div class="val">10M / 1M</div>
+            <div class="lbl">DAU пассажиров и водителей</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">250k RPS</div>
+            <div class="lbl">Пик записи GPS-координат</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">8 сервисов</div>
+            <div class="lbl">DDD-контексты + Database per Service</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">99.99%</div>
+            <div class="lbl">Целевая доступность ядра</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 2 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Границы системы и выбор микросервисной архитектуры</h2>
+            <p>Шаг 1 - Scope Refinement: клиенты системы, границы задачи и сравнение с монолитом</p>
+          </div>
+          <span class="step-pill">Этап 1 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card blue compact">
+              <h3>Приложение пассажира (iOS / Android)</h3>
+              <ul>
+                <li>Просмотр свободных машин поблизости</li>
+                <li>Расчет ETA и тарифа с учетом Surge</li>
+                <li>Заказ поездки и live-трекинг водителя (WSS)</li>
+                <li>Безналичная оплата, чеки, оценки и история</li>
+              </ul>
+            </div>
+            <div class="card green compact">
+              <h3>Приложение водителя (iOS / Android)</h3>
+              <ul>
+                <li>Переключение статуса смены (Online / Offline)</li>
+                <li>Отправка GPS-координат каждые 4 секунды</li>
+                <li>Прием или отклонение оффера (таймаут 15 с)</li>
+                <li>Смена статусов поездки и статистика дохода</li>
+              </ul>
+            </div>
+            <div class="card amber compact">
+              <h3>Веб-портал поддержки и операций</h3>
+              <ul>
+                <li>Проверка документов водителей (KYC)</li>
+                <li>Разбор споров и возвратов по поездкам</li>
+                <li>Мониторинг зон повышенного спроса</li>
+                <li>Табличные выборки и фильтры (Web BFF)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Почему MSA вместо монолита</h3>
+              <ul>
+                <li><strong>Разный профиль нагрузки:</strong> до 250k RPS на запись GPS против 174-1042 RPS транзакций поездок - общая реляционная БД не выдержит конкуренции за запись.</li>
+                <li><strong>Разные требования CAP:</strong> для координат важнее доступность (AP), для статусов поездки и списаний нужна строгая согласованность (CP / ACID).</li>
+                <li><strong>Автономность команд:</strong> команды гео-трекинга, матчинга, тарифов и платежей выкатывают изменения независимо.</li>
+              </ul>
+            </div>
+            <div class="card purple">
+              <h3>Вне границ проекта (Out of Scope)</h3>
+              <ul>
+                <li>Доставка еды, грузоперевозки и совместные поездки (carpooling).</li>
+                <li>Встроенная VoIP-телефония и беспилотный транспорт.</li>
+                <li>Собственный движок карт - используется внешний Maps / Routing API через Anti-Corruption Layer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 3 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Функциональные и нефункциональные требования</h2>
+            <p>Шаги 2 и 3 - базовые сценарии, SLA по задержкам, модель согласованности и наблюдаемость</p>
+          </div>
+          <span class="step-pill">Этапы 2-3 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="k-val">99.99%</div>
+              <div class="k-lbl">Доступность ядра</div>
+              <div class="k-sub">~52.6 мин/год · Multi-AZ</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="k-val">&lt; 50 мс</div>
+              <div class="k-lbl">Прием GPS (p95)</div>
+              <div class="k-sub">&lt; 200 мс ETA · &lt; 500 мс диспатч</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="k-val">CP + AP</div>
+              <div class="k-lbl">Гибрид CAP</div>
+              <div class="k-sub">ACID поездки/оплата · AP GPS/история</div>
+            </div>
+            <div class="kpi-card purple">
+              <div class="k-val">Observability</div>
+              <div class="k-lbl">Единый контур OTel</div>
+              <div class="k-sub">/health · Prometheus · Loki · Jaeger</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card compact">
+              <h3>Функциональные требования (FR-1 .. FR-7)</h3>
+              <ul>
+                <li><strong>FR-1 Identity:</strong> регистрация, вход (OAuth2/JWT), профили, авто и KYC.</li>
+                <li><strong>FR-2 Location:</strong> прием GPS каждые 4 с и отображение машины пассажиру.</li>
+                <li><strong>FR-3 Pricing &amp; ETA:</strong> дистанция, ETA и динамический коэффициент Surge.</li>
+                <li><strong>FR-4 Matching:</strong> поиск водителей в H3-зоне и оффер с блокировкой на 15 с.</li>
+                <li><strong>FR-5 Trip FSM:</strong> <code>REQUESTED → MATCHING → ACCEPTED → IN_PROGRESS → COMPLETED</code>.</li>
+                <li><strong>FR-6 Payments:</strong> идемпотентное списание в PSP, ledger водителя и обработка отказов.</li>
+                <li><strong>FR-7 Notifications &amp; History:</strong> push/email-уведомления, оценки и история поездок.</li>
+              </ul>
+            </div>
+            <div class="card blue compact">
+              <h3>Отказоустойчивость, безопасность и клиенты</h3>
+              <ul>
+                <li><strong>Graceful Degradation:</strong> при отказе Maps API расчет идет по формуле Haversine + средней скорости; при сбое Surge применяется базовый тариф 1.0x.</li>
+                <li><strong>Безопасность:</strong> TLS 1.3 снаружи, проверка JWT на API Gateway, RBAC, mTLS внутри кластера, токенизация карт в PSP (изоляция PCI-DSS).</li>
+                <li><strong>Наблюдаемость:</strong> эндпоинты <code>/health/live</code> и <code>/health/ready</code>, RED-метрики, JSON-логи с <code>correlation_id</code> и распределенная трассировка.</li>
+                <li><strong>Разные клиенты:</strong> три отдельных BFF под мобильные приложения и веб-портал.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 4 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Оценка трафика, сетевой полосы и объемов данных</h2>
+            <p>Шаг 4 - расчеты нагрузки при 10M DAU пассажиров, 1M активных водителей и 5M поездок в сутки</p>
+          </div>
+          <span class="step-pill">Этап 4 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="k-val">250k RPS</div>
+              <div class="k-lbl">Пик записи GPS</div>
+              <div class="k-sub">1M водителей / 4 с · ~25 МБ/с</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="k-val">174 / с</div>
+              <div class="k-lbl">Пик создания поездок (3x)</div>
+              <div class="k-sub">58/с в среднем · 5x пик ~290/с</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="k-val">~1.5 ГБ</div>
+              <div class="k-lbl">Redis Geo (горячий RAM)</div>
+              <div class="k-sub">256 МБ сырых данных + 3x репликация</div>
+            </div>
+            <div class="kpi-card purple">
+              <div class="k-val">~6.5 ТБ</div>
+              <div class="k-lbl">ScyllaDB треки (90 дн.)</div>
+              <div class="k-sub">72 ГБ/день → архив S3 Parquet</div>
+            </div>
+          </div>
+          <div class="grid-2" style="align-items: start;">
+            <table>
+              <thead>
+                <tr><th>Поток трафика</th><th>Средняя</th><th>Пик (3x)</th><th>Профиль</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>GPS-пинги водителей (4 с)</strong></td><td>100 000 RPS</td><td><strong>250 000 RPS</strong></td><td><span class="tag ap">Запись AP</span></td></tr>
+                <tr><td><strong>Live-трекинг (WebSocket)</strong></td><td>13 020 msg/s</td><td><strong>39 060 msg/s</strong></td><td><span class="tag ap">Fan-Out</span></td></tr>
+                <tr><td><strong>Смена статусов поездки</strong></td><td>347 RPS</td><td><strong>1 042 RPS</strong></td><td><span class="tag cp">ACID CP</span></td></tr>
+                <tr><td><strong>Расчет тарифа и ETA</strong></td><td>231 RPS</td><td><strong>694 RPS</strong></td><td><span class="tag ap">Чтение &lt;200мс</span></td></tr>
+                <tr><td><strong>Чтение истории поездок</strong></td><td>231 RPS</td><td><strong>694 RPS</strong></td><td><span class="tag ap">CQRS Read</span></td></tr>
+                <tr><td><strong>Платежи / уведомления</strong></td><td>116 / 289 с⁻¹</td><td><strong>347 / 868 с⁻¹</strong></td><td><span class="tag cp">Async Saga</span></td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead>
+                <tr><th>Хранилище</th><th>Прирост / день</th><th>1 год / Hot</th><th>Горизонт 5 лет</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Redis Geo (онлайн)</strong></td><td>Эфемерно</td><td><strong>~1.5 ГБ RAM</strong></td><td>TTL 30 с</td></tr>
+                <tr><td><strong>PostgreSQL Trips</strong></td><td>5.12 ГБ/день</td><td>1.87 ТБ/год</td><td><strong>9.34 ТБ</strong> (шардинг)</td></tr>
+                <tr><td><strong>PostgreSQL Ledger</strong></td><td>2.56 ГБ/день</td><td>0.93 ТБ/год</td><td><strong>4.67 ТБ</strong> (аудит)</td></tr>
+                <tr><td><strong>PostgreSQL Users</strong></td><td>Медленный рост</td><td><strong>~215 ГБ</strong></td><td>105M профилей</td></tr>
+                <tr><td><strong>ScyllaDB GPS-треки</strong></td><td>72.0 ГБ/день</td><td><strong>6.48 ТБ (90 дн.)</strong></td><td>→ S3 Parquet (5.5 ТБ/г)</td></tr>
+                <tr><td><strong>Kafka (RF=3)</strong></td><td>Multi-AZ</td><td><strong>~1.1 ТБ</strong></td><td>7 дн. бизнес / 2 ч GPS</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Вывод по оценкам:</strong> суммарный сетевой трафик ядра в пике ~67.5 МБ/с (~540 Мбит/с), а разрыв между записью GPS (250k RPS) и ACID-поездками (174-1042 RPS) превышает 200x - это прямо обосновывает разделение на независимые сервисы и разные БД.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 5 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Декомпозиция домена - DDD Bounded Contexts</h2>
+            <p>Шаг 5 - выделение Core / Supporting / Generic поддоменов, агрегатов и Anti-Corruption Layers</p>
+          </div>
+          <span class="step-pill">Этап 5 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/01-ddd-bounded-contexts.svg" alt="DDD Bounded Contexts" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>8 ограниченных контекстов</strong> (Low Coupling, High Cohesion) · Внешние провайдеры изолированы через Anti-Corruption Layer
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 6 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>High-Level архитектура системы (C4 Container View)</h2>
+            <p>Шаг 6 - Edge-слой (API Gateway + WebSocket GW), BFF, 8 микросервисов с отдельными БД, Kafka и Observability</p>
+          </div>
+          <span class="step-pill">Этап 6 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/02-high-level-architecture.svg" alt="High-Level Architecture" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>Smart Endpoints, Dumb Pipes:</strong> бизнес-логика внутри микросервисов; шлюз и Kafka отвечают только за маршрутизацию и доставку событий.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 7 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>UML Component Diagram и протоколы взаимодействия</h2>
+            <p>Шаг 7 - интерфейсы компонентов, граница синхронного gRPC и асинхронной шины Kafka, контур DLQ</p>
+          </div>
+          <span class="step-pill">Этап 7 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/03-uml-component-diagram.svg" alt="UML Component Diagram" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>Партиционирование Kafka:</strong> <code>trip.events</code> и <code>payment.events</code> по <code>trip_id</code> (строгий порядок); <code>driver.location</code> по <code>h3_cell</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 8 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>UML Sequence #1 - Заказ поездки и матчинг водителя</h2>
+            <p>Шаг 7 - JWT Offloading, Circuit Breaker на Maps API, Outbox CDC и блокировка в Redis против двойного назначения</p>
+          </div>
+          <span class="step-pill">Этап 7 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/04-uml-sequence-ride-matching.svg" alt="UML Sequence Ride Matching" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>Защита от double-booking:</strong> <code>Redis SET lock:driver:{id} trip_id NX EX 15</code> атомарно резервирует водителя на 15-секундный оффер.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 9 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>UML Sequence #2 - Завершение поездки и Payment Saga</h2>
+            <p>Шаг 7 - Transactional Outbox (Debezium CDC), параллельное обновление CQRS и компенсирующие транзакции</p>
+          </div>
+          <span class="step-pill">Этап 7 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/05-uml-sequence-payment-saga.svg" alt="UML Sequence Payment Saga" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>Компенсация без отката поездки:</strong> при отказе карты фиксируется статус <code>PAYMENT_DUE</code>, а водителю гарантируется выплата из эскроу.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 10 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Выбор баз данных - Database per Service (Polyglot Persistence)</h2>
+            <p>Шаг 8 - подбор движка хранения под паттерн чтения/записи и требования к согласованности каждого сервиса</p>
+          </div>
+          <span class="step-pill">Этап 8 / 9</span>
+        </div>
+        <div class="slide-body">
+          <table class="table-lg">
+            <thead>
+              <tr>
+                <th style="width:15%">Микросервис</th>
+                <th style="width:18%">СУБД</th>
+                <th style="width:12%">CAP / модель</th>
+                <th style="width:16%">Ключ шардирования</th>
+                <th style="width:39%">Обоснование выбора</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>User &amp; Identity</strong></td>
+                <td>PostgreSQL + Redis</td>
+                <td><span class="tag cp">CP · ACID</span></td>
+                <td><code>user_id</code></td>
+                <td>Уникальность email/телефона/KYC, RBAC, кэш токенов</td>
+              </tr>
+              <tr>
+                <td><strong>Location Service</strong></td>
+                <td>Redis Geo + ScyllaDB + S3</td>
+                <td><span class="tag ap">AP · Geo/LSM</span></td>
+                <td><code>h3_cell</code> / <code>trip_id, ts</code></td>
+                <td>Поиск &lt;1 мс при 250k RPS; ScyllaDB хранит треки 90 дн. → S3</td>
+              </tr>
+              <tr>
+                <td><strong>Matching Service</strong></td>
+                <td>Redis Cluster</td>
+                <td><span class="tag cp">CP · Atomic</span></td>
+                <td><code>driver_id</code></td>
+                <td>Атомарные блокировки <code>SET NX EX 15</code> против double-booking</td>
+              </tr>
+              <tr>
+                <td><strong>Trip Service</strong></td>
+                <td>PostgreSQL (шардинг)</td>
+                <td><span class="tag cp">CP · ACID</span></td>
+                <td><code>city_id</code> / <code>trip_id</code></td>
+                <td>Машина состояний поездки + таблица <code>outbox_events</code> в 1 TX</td>
+              </tr>
+              <tr>
+                <td><strong>Pricing &amp; Surge</strong></td>
+                <td>Redis + ClickHouse</td>
+                <td><span class="tag ap">AP · OLAP</span></td>
+                <td><code>h3_cell</code> / <code>window_ts</code></td>
+                <td>Чтение Surge из Redis &lt;5 мс; ClickHouse считает окна спроса</td>
+              </tr>
+              <tr>
+                <td><strong>Payment Service</strong></td>
+                <td>PostgreSQL</td>
+                <td><span class="tag cp">CP · Strict ACID</span></td>
+                <td><code>account_id</code> / <code>trip_id</code></td>
+                <td>Double-entry ledger, ключи идемпотентности и аудит</td>
+              </tr>
+              <tr>
+                <td><strong>Notification Svc</strong></td>
+                <td>PostgreSQL + Kafka DLQ</td>
+                <td><span class="tag ap">AP · Queue</span></td>
+                <td><code>user_id</code></td>
+                <td>Device-токены, настройки каналов, лог и переотправка из DLQ</td>
+              </tr>
+              <tr>
+                <td><strong>Review &amp; History</strong></td>
+                <td>Elasticsearch / MongoDB</td>
+                <td><span class="tag ap">AP · CQRS Read</span></td>
+                <td><code>rider_id</code> / <code>driver_id</code></td>
+                <td>Поиск по истории поездок без нагрузки на Trip PostgreSQL</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Изоляция данных:</strong> общих таблиц и межсервисных SQL-JOIN нет. Обмен данными идет только через версионированные контракты (gRPC/REST) или события в Apache Kafka.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 11 -->
+      <section class="slide diagram-slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>UML Deployment и масштабирование в Kubernetes</h2>
+            <p>Шаг 9 - Active-Active региональные ячейки, Multi-AZ кластер (HPA / KEDA) и гео-шардирование H3</p>
+          </div>
+          <span class="step-pill">Этап 9 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div class="diagram-stage">
+            <img src="../diagrams/rendered/06-uml-deployment-scalability.svg" alt="UML Deployment and Scalability" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="diagram-note">
+            <strong>Независимый скейлинг:</strong> Location Service масштабируется по RPS/CPU (15→80 подов), Payment и Notification - через KEDA по лагу Kafka.
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 12 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="title-wrap">
+            <h2>Итоги: примененные паттерны MSA и компромиссы</h2>
+            <p>Сводка архитектурных решений и способов снижения рисков распределенной системы</p>
+          </div>
+          <span class="step-pill">Итоги</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card blue compact">
+              <h3>Использованные паттерны MSA</h3>
+              <ul>
+                <li><strong>Декомпозиция:</strong> DDD Bounded Contexts (Low Coupling, High Cohesion)</li>
+                <li><strong>Периметр:</strong> API Gateway (JWT Offloading, Rate Limit) + 3 BFF + WebSocket Edge</li>
+                <li><strong>Данные:</strong> Database per Service (Polyglot Persistence) + CQRS Read Model</li>
+                <li><strong>Согласованность:</strong> Transactional Outbox (CDC) + Payment Saga и компенсация</li>
+                <li><strong>Конкурентность:</strong> распределенная блокировка Redis (<code>SET NX EX 15</code>) + Idempotency Keys</li>
+                <li><strong>Устойчивость:</strong> Circuit Breaker + Fallback (Maps / Surge) + ретраи и DLQ</li>
+                <li><strong>Платформа:</strong> Kubernetes (Server-Side DNS, HPA/KEDA, Health Check API, OpenTelemetry)</li>
+              </ul>
+            </div>
+            <div class="card amber compact">
+              <h3>Компромиссы MSA и их митигация</h3>
+              <ul>
+                <li><strong>Eventual Consistency в интерфейсе:</strong> история и оплата обновляются асинхронно → явные статусы UI (<code>MATCHING</code>, <code>PAYMENT_PENDING</code>) и push-обновления по WebSocket.</li>
+                <li><strong>Сложность отладки:</strong> запрос проходит несколько сервисов → сквозной W3C <code>traceparent</code> в Jaeger и коррелированные JSON-логи в Loki.</li>
+                <li><strong>Операционная нагрузка:</strong> сопровождение 8 сервисов, Kafka и разных БД → декларативный деплой в Kubernetes, отдельные CI/CD-пайплайны, автоскейлинг HPA/KEDA.</li>
+                <li><strong>Сетевые задержки:</strong> минимизация синхронных цепочек через внутренний gRPC, жесткие таймауты и Circuit Breaker.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>RideFlow MSA High-Level Design:</strong> 8 независимых микросервисов · 6 UML / C4 диаграмм (PlantUML, Mermaid, SVG) · готовность к нагрузке до 250k RPS.
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="controls">
+    <div><strong>RideFlow - MSA High-Level Design</strong> · ← / → переключение · F полный экран · клик по схеме для зума</div>
+    <div class="btn-group">
+      <button onclick="prevSlide()">← Назад</button>
+      <span id="counter" style="min-width:60px;text-align:center;font-weight:700;">01 / 12</span>
+      <button onclick="nextSlide()">Вперед →</button>
+      <button onclick="toggleFullscreen()">Полный экран (F)</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Увеличенная диаграмма" />
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    let idx = 0;
+
+    function fitStage() {
+      const pad = 8;
+      const availW = Math.max(320, viewport.clientWidth - pad);
+      const availH = Math.max(240, viewport.clientHeight - pad);
+      const scale = Math.min(availW / 1600, availH / 864);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      const num = String(idx + 1).padStart(2, '0');
+      const tot = String(slides.length).padStart(2, '0');
+      document.getElementById('counter').textContent = `${num} / ${tot}`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      window.location.hash = `slide-${idx + 1}`;
+      fitStage();
+    }
+
+    function nextSlide() { if (idx < slides.length - 1) { idx++; render(); } }
+    function prevSlide() { if (idx > 0) { idx--; render(); } }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeLightbox(); return; }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'f') { toggleFullscreen(); }
+    });
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', () => setTimeout(fitStage, 50));
+
+    const m = window.location.hash.match(/^#slide-(\d+)$/);
+    if (m) {
+      const n = parseInt(m[1], 10) - 1;
+      if (n >= 0 && n < slides.length) idx = n;
+    }
+    render();
+  </script>
+</body>
+</html>
