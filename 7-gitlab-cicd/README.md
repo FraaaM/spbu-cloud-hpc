@@ -7,6 +7,9 @@ REST API сервис управления задачами (`Task Tracker CI/CD
 
 **Ресурсы и результаты:**
 
+- GitLab репозиторий: https://gitlab.com/FraaaM/spbu-cloud-hpc
+- Результат работы CI/CD пайплайна (passed, 4 стадии, покрытие 96.05%): https://gitlab.com/FraaaM/spbu-cloud-hpc/-/pipelines/3204273291
+- Список пайплайнов проекта: https://gitlab.com/FraaaM/spbu-cloud-hpc/-/pipelines
 - Docker Registry (Docker Hub): https://hub.docker.com/r/maxcherevko/spbu-cicd-tasks
 - Конфигурация пайплайна: [7-gitlab-cicd/.gitlab-ci.yml](./.gitlab-ci.yml) (подключается из корневого [`.gitlab-ci.yml`](../.gitlab-ci.yml) через `include:local`)
 
