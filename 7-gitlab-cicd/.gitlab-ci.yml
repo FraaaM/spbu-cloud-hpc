@@ -1,0 +1,178 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - lint
+  - test
+  - build
+  - publish
+
+variables:
+  PYTHON_IMAGE: "python:3.12-slim"
+  DOCKER_IMAGE: "docker:27-cli"
+  DOCKER_DIND_IMAGE: "docker:27-dind"
+  PROJECT_DIR: "7-gitlab-cicd"
+  DOCKERHUB_REPO: "spbu-cicd-tasks"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+.python_ci_template:
+  image: $PYTHON_IMAGE
+  cache:
+    key: "python-3.12-pip-${CI_COMMIT_REF_SLUG}"
+    fallback_keys:
+      - "python-3.12-pip-default"
+    paths:
+      - .cache/pip
+  before_script:
+    - if [ -d "${PROJECT_DIR}" ]; then cd "${PROJECT_DIR}"; fi
+    - python -m pip install --upgrade pip
+    - pip install -r requirements-dev.txt
+
+.docker_dind_template:
+  image: $DOCKER_IMAGE
+  services:
+    - name: $DOCKER_DIND_IMAGE
+      alias: docker
+  variables:
+    DOCKER_HOST: "tcp://docker:2376"
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: "/certs/client"
+  before_script:
+    - |
+      echo "Ожидание готовности Docker daemon (DinD)..."
+      for i in $(seq 1 30); do
+        if docker info >/dev/null 2>&1; then
+          break
+        fi
+        sleep 1
+      done
+      docker info
+
+lint:ruff:
+  extends: .python_ci_template
+  stage: lint
+  script:
+    - ruff check app tests
+    - ruff format --check app tests
+
+lint:mypy:
+  extends: .python_ci_template
+  stage: lint
+  script:
+    - mypy app tests
+
+lint:bandit:
+  extends: .python_ci_template
+  stage: lint
+  script:
+    - bandit -r app -c pyproject.toml
+
+test:pytest:
+  extends: .python_ci_template
+  stage: test
+  script:
+    - mkdir -p "${CI_PROJECT_DIR}/reports"
+    - |
+      pytest \
+        --junitxml="${CI_PROJECT_DIR}/reports/junit.xml" \
+        --cov=app \
+        --cov-report=term-missing \
+        --cov-report="xml:${CI_PROJECT_DIR}/reports/coverage.xml" \
+        --cov-fail-under=85
+  coverage: '/TOTAL.*\s+(\d+(?:\.\d+)?%)/'
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - reports/junit.xml
+      - reports/coverage.xml
+    reports:
+      junit: reports/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: reports/coverage.xml
+
+docker:build-verify:
+  extends: .docker_dind_template
+  stage: build
+  script:
+    - CONTEXT_DIR="."
+    - if [ -d "${PROJECT_DIR}" ]; then CONTEXT_DIR="${PROJECT_DIR}"; fi
+    - APP_VER="${CI_COMMIT_TAG:-1.0.0-${CI_COMMIT_SHORT_SHA}}"
+    - BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    - LOCAL_IMAGE="${DOCKERHUB_REPO}:ci-${CI_COMMIT_SHORT_SHA}"
+    - |
+      docker build \
+        --build-arg APP_VERSION="${APP_VER}" \
+        --build-arg GIT_COMMIT_SHA="${CI_COMMIT_SHORT_SHA}" \
+        --build-arg BUILD_DATE="${BUILD_TIME}" \
+        -t "${LOCAL_IMAGE}" \
+        "${CONTEXT_DIR}"
+    - docker run -d --name smoke-test "${LOCAL_IMAGE}"
+    - |
+      for i in $(seq 1 20); do
+        if docker exec smoke-test python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)" >/dev/null 2>&1; then
+          break
+        fi
+        sleep 1
+      done
+    - |
+      docker exec smoke-test python -c "
+      import json, urllib.request
+      health = json.loads(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read())
+      assert health['status'] == 'ok', health
+      version = json.loads(urllib.request.urlopen('http://127.0.0.1:8000/version', timeout=3).read())
+      assert version['git_commit_sha'] == '${CI_COMMIT_SHORT_SHA}', version
+      print('Smoke test passed:', health, version)
+      "
+  after_script:
+    - docker rm -f smoke-test >/dev/null 2>&1 || true
+
+docker:publish:
+  extends: .docker_dind_template
+  stage: publish
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+  script:
+    - |
+      if [ -z "${DOCKERHUB_USERNAME:-}" ] || [ -z "${DOCKERHUB_TOKEN:-}" ]; then
+        echo "Ошибка: переменные CI/CD DOCKERHUB_USERNAME и DOCKERHUB_TOKEN не заданы."
+        echo "Настройте их в GitLab: Settings -> CI/CD -> Variables (DOCKERHUB_TOKEN: Protected, Masked)."
+        exit 1
+      fi
+    - CONTEXT_DIR="."
+    - if [ -d "${PROJECT_DIR}" ]; then CONTEXT_DIR="${PROJECT_DIR}"; fi
+    - IMAGE_NAME="${DOCKERHUB_USERNAME}/${DOCKERHUB_REPO}"
+    - APP_VER="${CI_COMMIT_TAG:-1.0.0-${CI_COMMIT_SHORT_SHA}}"
+    - BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    - echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
+    - docker pull "${IMAGE_NAME}:latest" || true
+    - |
+      docker build \
+        --cache-from "${IMAGE_NAME}:latest" \
+        --build-arg APP_VERSION="${APP_VER}" \
+        --build-arg GIT_COMMIT_SHA="${CI_COMMIT_SHORT_SHA}" \
+        --build-arg BUILD_DATE="${BUILD_TIME}" \
+        -t "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" \
+        "${CONTEXT_DIR}"
+    - docker push "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+    - |
+      if [ -n "${CI_COMMIT_TAG:-}" ]; then
+        docker tag "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" "${IMAGE_NAME}:${CI_COMMIT_TAG}"
+        docker push "${IMAGE_NAME}:${CI_COMMIT_TAG}"
+      fi
+    - |
+      if [ "${CI_COMMIT_BRANCH:-}" = "${CI_DEFAULT_BRANCH:-}" ] || [ -n "${CI_COMMIT_TAG:-}" ]; then
+        docker tag "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" "${IMAGE_NAME}:latest"
+        docker push "${IMAGE_NAME}:latest"
+      fi
+    - echo "Образ успешно опубликован: https://hub.docker.com/r/${IMAGE_NAME}"
+  after_script:
+    - docker logout >/dev/null 2>&1 || true

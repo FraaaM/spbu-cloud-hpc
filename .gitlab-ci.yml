@@ -1,0 +1,2 @@
+include:
+  - local: "7-gitlab-cicd/.gitlab-ci.yml"

@@ -1,0 +1,13 @@
+services:
+  tasks-api:
+    image: maxcherevko/spbu-cicd-tasks:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0-local}
+        GIT_COMMIT_SHA: ${GIT_COMMIT_SHA:-local}
+    container_name: spbu-cicd-tasks
+    ports:
+      - "${APP_PORT:-8090}:8000"
+    restart: unless-stopped

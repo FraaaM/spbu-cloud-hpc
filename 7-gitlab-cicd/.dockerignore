@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+venv/
+reports/
+tests/
+runner/
+.gitlab-ci.yml
+docker-compose.yml
+requirements-dev.txt
+README.md
+.git/
