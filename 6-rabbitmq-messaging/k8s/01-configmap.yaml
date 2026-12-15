@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rabbitmq-app-config
+  namespace: rabbitmq-app
+data:
+  RABBITMQ_HOST: "rabbitmq-service"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_VHOST: "/"
+  EXCHANGE_NAME: "calc.tasks"
+  DLX_NAME: "calc.dlx"
+  DLQ_NAME: "calc.dlq"
+  DLQ_ROUTING_KEY: "calc.dlq"
+  DLQ_MAX_LENGTH: "1000"
+  MATH_QUEUE_NAME: "calc.math.queue"
+  STATS_QUEUE_NAME: "calc.stats.queue"
+  PRODUCE_INTERVAL_SEC: "2.0"
+  FAILURE_RATE: "0.25"
+  PREFETCH_COUNT: "10"
+  RESULTS_LOG_FILE: "/var/log/consumer/results.log"
+  LOG_LEVEL: "INFO"

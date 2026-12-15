@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: producer-deployment
+  namespace: rabbitmq-app
+  labels:
+    app: producer
+    tier: producer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: producer
+      tier: producer
+  template:
+    metadata:
+      labels:
+        app: producer
+        tier: producer
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: producer
+          image: spbu-rmq-producer:1.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: rabbitmq-app-config
+            - secretRef:
+                name: rabbitmq-credentials
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os, sys, time; p = '/tmp/producer.healthy'; sys.exit(0 if os.path.exists(p) and (time.time() - os.path.getmtime(p)) < 30 else 1)"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os, sys, time; p = '/tmp/producer.healthy'; sys.exit(0 if os.path.exists(p) and (time.time() - os.path.getmtime(p)) < 30 else 1)"
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1000

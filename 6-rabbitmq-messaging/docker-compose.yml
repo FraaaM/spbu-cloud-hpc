@@ -1,0 +1,105 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: spbu-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-rmq_user}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-rmq_password}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-/}
+    ports:
+      - "${RABBITMQ_AMQP_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  producer:
+    build:
+      context: ./producer
+      dockerfile: Dockerfile
+    image: spbu-rmq-producer:1.0
+    container_name: spbu-rmq-producer
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-rmq_user}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-rmq_password}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST:-/}
+      PRODUCE_INTERVAL_SEC: ${PRODUCE_INTERVAL_SEC:-2.0}
+      FAILURE_RATE: ${FAILURE_RATE:-0.25}
+      DLQ_MAX_LENGTH: ${DLQ_MAX_LENGTH:-1000}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    networks:
+      - rabbitmq-network
+
+  consumer-math:
+    build:
+      context: ./consumer
+      dockerfile: Dockerfile
+    image: spbu-rmq-consumer:1.0
+    container_name: spbu-rmq-consumer-math
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-rmq_user}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-rmq_password}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST:-/}
+      CONSUMER_NAME: consumer-math
+      CONSUMER_QUEUES: calc.math.queue
+      PREFETCH_COUNT: ${PREFETCH_COUNT:-10}
+      DLQ_MAX_LENGTH: ${DLQ_MAX_LENGTH:-1000}
+      RESULTS_LOG_FILE: /var/log/consumer/results.log
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - consumer_logs:/var/log/consumer
+    networks:
+      - rabbitmq-network
+
+  consumer-stats:
+    image: spbu-rmq-consumer:1.0
+    pull_policy: never
+    container_name: spbu-rmq-consumer-stats
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-rmq_user}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-rmq_password}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST:-/}
+      CONSUMER_NAME: consumer-stats
+      CONSUMER_QUEUES: calc.stats.queue
+      PREFETCH_COUNT: ${PREFETCH_COUNT:-10}
+      DLQ_MAX_LENGTH: ${DLQ_MAX_LENGTH:-1000}
+      RESULTS_LOG_FILE: /var/log/consumer/results.log
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - consumer_logs:/var/log/consumer
+    networks:
+      - rabbitmq-network
+
+networks:
+  rabbitmq-network:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:
+  consumer_logs:
